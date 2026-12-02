@@ -79,6 +79,7 @@ Options
   -O, --system-overlays strings     the system overlay
       --tagadd stringToString       add tags (default [])
       --tagdel strings              delete tags
+      --tpm                         (preview) require TPM attestation before serving the runtime overlay
   -T, --type string                 device type of given network
   -y, --yes                         Set 'yes' to all questions asked
 

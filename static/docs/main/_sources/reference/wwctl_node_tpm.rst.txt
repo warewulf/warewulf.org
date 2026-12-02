@@ -1,0 +1,39 @@
+.. _wwctl_node_tpm:
+
+wwctl node tpm
+--------------
+
+Manage TPM attestation of nodes
+
+Synopsis
+~~~~~~~~
+
+
+Manage TPM enrollment and attestation of nodes that use TPM (--tpm=true).
+TPM attestation is a technology preview.
+
+Options
+~~~~~~~
+
+::
+
+  -h, --help   help for tpm
+
+Options inherited from parent commands
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+::
+
+  -d, --debug                 Run with debugging messages enabled.
+  -v, --verbose               Run with increased verbosity.
+      --warewulfconf string   Set the warewulf configuration file
+
+SEE ALSO
+~~~~~~~~
+
+* :ref:`wwctl node <wwctl_node>` 	 - Node management
+* :ref:`wwctl node tpm approve <wwctl_node_tpm_approve>` 	 - Accept a changed TPM or firmware baseline
+* :ref:`wwctl node tpm list <wwctl_node_tpm_list>` 	 - List TPM status of nodes
+* :ref:`wwctl node tpm reset <wwctl_node_tpm_reset>` 	 - Make nodes attest again
+* :ref:`wwctl node tpm verify <wwctl_node_tpm_verify>` 	 - Verify and describe the TPM state of nodes
+

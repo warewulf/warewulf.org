@@ -1,0 +1,45 @@
+.. _wwctl_node_tpm_reset:
+
+wwctl node tpm reset
+--------------------
+
+Make nodes attest again
+
+Synopsis
+~~~~~~~~
+
+
+Discard the runtime secrets of nodes, so each attests again the next time it
+requests its runtime overlay. With --enrollment, also forget the enrolled TPM
+and baseline: the node's next attestation enrolls whatever TPM it presents.
+Use --enrollment when a node's hardware is replaced; to accept a firmware or
+hardware change the server has already seen, use "wwctl node tpm approve".
+Node patterns are a comma-separated list of individual patterns.
+Each pattern can either be a full node name or a node range like node[01-03,05].
+
+::
+
+  wwctl node tpm reset [OPTIONS] NODE NAME
+
+Options
+~~~~~~~
+
+::
+
+      --enrollment   Also forget the enrolled TPM and baseline
+  -h, --help         help for reset
+
+Options inherited from parent commands
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+::
+
+  -d, --debug                 Run with debugging messages enabled.
+  -v, --verbose               Run with increased verbosity.
+      --warewulfconf string   Set the warewulf configuration file
+
+SEE ALSO
+~~~~~~~~
+
+* :ref:`wwctl node tpm <wwctl_node_tpm>` 	 - Manage TPM attestation of nodes
+

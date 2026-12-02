@@ -24,6 +24,7 @@ Options
 SEE ALSO
 ~~~~~~~~
 
+* :ref:`wwctl check <wwctl_check>` 	 - Check the cluster configuration for problems
 * :ref:`wwctl clean <wwctl_clean>` 	 - Clean up
 * :ref:`wwctl configure <wwctl_configure>` 	 - Manage system services
 * :ref:`wwctl group <wwctl_group>` 	 - Inspect node groups
