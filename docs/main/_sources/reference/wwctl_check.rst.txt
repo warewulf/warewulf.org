@@ -1,0 +1,41 @@
+.. _wwctl_check:
+
+wwctl check
+-----------
+
+Check the cluster configuration for problems
+
+Synopsis
+~~~~~~~~
+
+
+Check the server and node configuration for problems that would keep nodes
+from provisioning or working as configured, and report each with the nodes it
+affects. It currently checks the server settings TPM attestation needs, and
+TPM changes awaiting approval. Exits non-zero if it finds an error.
+
+::
+
+  wwctl check
+
+Options
+~~~~~~~
+
+::
+
+  -h, --help   help for check
+
+Options inherited from parent commands
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+::
+
+  -d, --debug                 Run with debugging messages enabled.
+  -v, --verbose               Run with increased verbosity.
+      --warewulfconf string   Set the warewulf configuration file
+
+SEE ALSO
+~~~~~~~~
+
+* :ref:`wwctl <wwctl>` 	 - Warewulf Control
+

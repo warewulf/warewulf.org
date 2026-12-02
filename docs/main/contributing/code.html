@@ -78,6 +78,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../nodes/network.html">Network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../nodes/ipmi.html">IPMI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../nodes/disks.html">Disks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../nodes/tpm.html">TPM</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Images</span></p>
 <ul>
@@ -116,6 +117,7 @@
 <p class="caption" role="heading"><span class="caption-text">Command Reference</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../reference/wwctl.html">wwctl</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_check.html">wwctl check</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_clean.html">wwctl clean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_configure.html">wwctl configure</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_configure_dhcp.html">wwctl configure dhcp</a></li>
@@ -150,6 +152,11 @@
 <li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_sensors.html">wwctl node sensors</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_set.html">wwctl node set</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_status.html">wwctl node status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_tpm.html">wwctl node tpm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_tpm_approve.html">wwctl node tpm approve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_tpm_list.html">wwctl node tpm list</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_tpm_reset.html">wwctl node tpm reset</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_tpm_verify.html">wwctl node tpm verify</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_unset.html">wwctl node unset</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay.html">wwctl overlay</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_blame.html">wwctl overlay blame</a></li>
@@ -332,8 +339,13 @@ locally:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>fmt
 make<span class="w"> </span>lint<span class="w"> </span>vet<span class="w"> </span>staticcheck<span class="w"> </span>deadcode<span class="w"> </span>shellcheck
 make<span class="w"> </span><span class="nb">test</span>
+make<span class="w"> </span>test-tpmsim
 </pre></div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">test-tpmsim</span></code> runs the TPM attestation tests against a software TPM, so it
+needs <code class="docutils literal notranslate"><span class="pre">swtpm</span></code> installed; without it the tests are skipped. The other TPM
+tests use a pure-Go stand-in (<code class="docutils literal notranslate"><span class="pre">internal/pkg/tpm/tpmtest</span></code>) and run with
+<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">test</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">deadcode</span></code> fails on any unused function, so remove helpers you stop using.
 <code class="docutils literal notranslate"><span class="pre">lint</span></code>, <code class="docutils literal notranslate"><span class="pre">deadcode</span></code> and <code class="docutils literal notranslate"><span class="pre">shellcheck</span></code> download their tools into <code class="docutils literal notranslate"><span class="pre">.tools/</span></code>
 on first use, and builds vendor modules first; set <code class="docutils literal notranslate"><span class="pre">OFFLINE_BUILD=1</span></code> to skip

@@ -78,6 +78,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../nodes/network.html">Network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../nodes/ipmi.html">IPMI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../nodes/disks.html">Disks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../nodes/tpm.html">TPM</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Images</span></p>
 <ul>
@@ -107,6 +108,7 @@
 <p class="caption" role="heading"><span class="caption-text">Command Reference</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="wwctl.html">wwctl</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wwctl_check.html">wwctl check</a></li>
 <li class="toctree-l1"><a class="reference internal" href="wwctl_clean.html">wwctl clean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="wwctl_configure.html">wwctl configure</a></li>
 <li class="toctree-l1"><a class="reference internal" href="wwctl_configure_dhcp.html">wwctl configure dhcp</a></li>
@@ -147,6 +149,11 @@
 <li class="toctree-l1"><a class="reference internal" href="wwctl_node_sensors.html">wwctl node sensors</a></li>
 <li class="toctree-l1"><a class="reference internal" href="wwctl_node_set.html">wwctl node set</a></li>
 <li class="toctree-l1"><a class="reference internal" href="wwctl_node_status.html">wwctl node status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wwctl_node_tpm.html">wwctl node tpm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wwctl_node_tpm_approve.html">wwctl node tpm approve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wwctl_node_tpm_list.html">wwctl node tpm list</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wwctl_node_tpm_reset.html">wwctl node tpm reset</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wwctl_node_tpm_verify.html">wwctl node tpm verify</a></li>
 <li class="toctree-l1"><a class="reference internal" href="wwctl_node_unset.html">wwctl node unset</a></li>
 <li class="toctree-l1"><a class="reference internal" href="wwctl_overlay.html">wwctl overlay</a></li>
 <li class="toctree-l1"><a class="reference internal" href="wwctl_overlay_blame.html">wwctl overlay blame</a></li>
@@ -288,6 +295,7 @@
 <span class="o">-</span><span class="n">R</span><span class="p">,</span> <span class="o">--</span><span class="n">runtime</span><span class="o">-</span><span class="n">overlays</span> <span class="n">strings</span>     <span class="n">the</span> <span class="n">runtime</span> <span class="n">overlay</span>
 <span class="o">-</span><span class="n">O</span><span class="p">,</span> <span class="o">--</span><span class="n">system</span><span class="o">-</span><span class="n">overlays</span> <span class="n">strings</span>      <span class="n">the</span> <span class="n">system</span> <span class="n">overlay</span>
     <span class="o">--</span><span class="n">tagadd</span> <span class="n">stringToString</span>        <span class="n">add</span> <span class="n">tags</span> <span class="p">(</span><span class="n">default</span> <span class="p">[])</span>
+    <span class="o">--</span><span class="n">tpm</span>                          <span class="p">(</span><span class="n">preview</span><span class="p">)</span> <span class="n">require</span> <span class="n">TPM</span> <span class="n">attestation</span> <span class="n">before</span> <span class="n">serving</span> <span class="n">the</span> <span class="n">runtime</span> <span class="n">overlay</span>
 <span class="o">-</span><span class="n">T</span><span class="p">,</span> <span class="o">--</span><span class="nb">type</span> <span class="n">string</span>                  <span class="n">device</span> <span class="nb">type</span> <span class="n">of</span> <span class="n">given</span> <span class="n">network</span>
 </pre></div>
 </div>

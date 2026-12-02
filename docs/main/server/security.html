@@ -85,6 +85,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../nodes/network.html">Network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../nodes/ipmi.html">IPMI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../nodes/disks.html">Disks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../nodes/tpm.html">TPM</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Images</span></p>
 <ul>
@@ -114,6 +115,7 @@
 <p class="caption" role="heading"><span class="caption-text">Command Reference</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../reference/wwctl.html">wwctl</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_check.html">wwctl check</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_clean.html">wwctl clean</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_configure.html">wwctl configure</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_configure_dhcp.html">wwctl configure dhcp</a></li>
@@ -148,6 +150,11 @@
 <li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_sensors.html">wwctl node sensors</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_set.html">wwctl node set</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_status.html">wwctl node status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_tpm.html">wwctl node tpm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_tpm_approve.html">wwctl node tpm approve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_tpm_list.html">wwctl node tpm list</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_tpm_reset.html">wwctl node tpm reset</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_tpm_verify.html">wwctl node tpm verify</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_unset.html">wwctl node unset</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay.html">wwctl overlay</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_blame.html">wwctl overlay blame</a></li>
@@ -251,6 +258,11 @@ physical access. During provisioning (as well as post provisioning via
 a “shared secret” token. If the node is also configured with an <code class="docutils literal notranslate"><span class="pre">asset</span> <span class="pre">key</span></code>
 on the Warewulf server (e.g., via <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">set</span> <span class="pre">--assetkey</span> <span class="pre">&quot;...&quot;</span></code>), the
 Warewulf server will only respond to requests with a matching asset tag.</p></li>
+<li><p>Warewulf can use a node’s Trusted Platform Module (TPM) to release the
+runtime overlay only to the enrolled machine, and only after it proves it
+booted the kernel and images the server sent. This requires TLS and GRUB
+boot. It is in addition to the asset key, which is still checked. See
+<a class="reference internal" href="../nodes/tpm.html#tpm"><span class="std std-ref">TPM</span></a> for more information.</p></li>
 <li><p>If the Warewulf server is configured with <code class="docutils literal notranslate"><span class="pre">warewulf:secure:</span> <span class="pre">true</span></code>, then it
 will only provide the runtime overlay to a <code class="docutils literal notranslate"><span class="pre">wwclient</span></code> communicating from a
 privileged (&lt; 1024) TCP port. This prevents unprivileged cluster users from

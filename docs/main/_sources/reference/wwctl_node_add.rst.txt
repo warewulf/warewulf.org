@@ -72,6 +72,7 @@ Options
   -R, --runtime-overlays strings     the runtime overlay
   -O, --system-overlays strings      the system overlay
       --tagadd stringToString        add tags (default [])
+      --tpm                          (preview) require TPM attestation before serving the runtime overlay
   -T, --type string                  device type of given network
 
 Options inherited from parent commands

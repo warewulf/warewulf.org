@@ -1,0 +1,570 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TPM (Trusted Platform Module) &mdash; Warewulf User Guide main documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a8da1a53"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="OS Images" href="../images/images.html" />
+    <link rel="prev" title="Provisioning disks" href="disks.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Warewulf User Guide
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/provisioning.html">The Provisioning Process</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/network.html">Network Planning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/el-quickstart.html">Enterprise Linux Quickstart (Rocky Linux, CentOS, and RHEL)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/suse-quickstart.html">SUSE Quickstart (openSUSE Leap and SLES)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/debian-quickstart.html">Debian Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/quick-reference.html">Quick Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/feature-status.html">Feature Status</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Server</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../server/installation.html">Server Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/wwctl.html">Controlling Warewulf (wwctl)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/configuration.html">Server Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/routes.html">Server Routes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/networking.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/dnsmasq.html">Using dnsmasq</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/bootloaders.html">Bootloaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/upgrade.html">Upgrading Warewulf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/api.html">REST API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Nodes and Profiles</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="nodes.html">Cluster Nodes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="profiles.html">Node Profiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="groups.html">Node Groups</a></li>
+<li class="toctree-l1"><a class="reference internal" href="network.html">Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ipmi.html">IPMI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="disks.html">Disks</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">TPM</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#why-use-it">Why use it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-it-works">How it works</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#quickstart">Quickstart</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-is-and-is-not-protected">What is and is not protected</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#enrollment-and-its-limits">Enrollment and its limits</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#day-to-day-operations">Day-to-day operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#commands">Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Images</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../images/images.html">OS Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../images/kernel.html">Image Kernels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../images/syncuser.html">Syncuser</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../images/selinux.html">SELinux</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Overlays</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overlays/overlays.html">Overlays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overlays/templates.html">Templating</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Troubleshooting</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/known-issues.html">Known issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/development-environment.html">Development Environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/code.html">Code Guidelines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/debugging.html">Debugging</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Command Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl.html">wwctl</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_check.html">wwctl check</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_clean.html">wwctl clean</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_configure.html">wwctl configure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_configure_dhcp.html">wwctl configure dhcp</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_configure_hostfile.html">wwctl configure hostfile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_configure_nfs.html">wwctl configure nfs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_configure_ssh.html">wwctl configure ssh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_configure_tftp.html">wwctl configure tftp</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_configure_tls.html">wwctl configure tls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_configure_warewulfd.html">wwctl configure warewulfd</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_group.html">wwctl group</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_group_list.html">wwctl group list</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image.html">wwctl image</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image_build.html">wwctl image build</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image_copy.html">wwctl image copy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image_delete.html">wwctl image delete</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image_exec.html">wwctl image exec</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image_import.html">wwctl image import</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image_kernels.html">wwctl image kernels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image_list.html">wwctl image list</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image_rename.html">wwctl image rename</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image_shell.html">wwctl image shell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image_show.html">wwctl image show</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image_syncuser.html">wwctl image syncuser</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node.html">wwctl node</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_add.html">wwctl node add</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_console.html">wwctl node console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_delete.html">wwctl node delete</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_edit.html">wwctl node edit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_export.html">wwctl node export</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_import.html">wwctl node import</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_list.html">wwctl node list</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_sensors.html">wwctl node sensors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_set.html">wwctl node set</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_status.html">wwctl node status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_tpm.html">wwctl node tpm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_tpm_approve.html">wwctl node tpm approve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_tpm_list.html">wwctl node tpm list</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_tpm_reset.html">wwctl node tpm reset</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_tpm_verify.html">wwctl node tpm verify</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_unset.html">wwctl node unset</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay.html">wwctl overlay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_blame.html">wwctl overlay blame</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_build.html">wwctl overlay build</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_chmod.html">wwctl overlay chmod</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_chown.html">wwctl overlay chown</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_create.html">wwctl overlay create</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_delete.html">wwctl overlay delete</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_edit.html">wwctl overlay edit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_import.html">wwctl overlay import</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_info.html">wwctl overlay info</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_list.html">wwctl overlay list</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_mkdir.html">wwctl overlay mkdir</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_show.html">wwctl overlay show</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_power.html">wwctl power</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_power_cycle.html">wwctl power cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_power_off.html">wwctl power off</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_power_on.html">wwctl power on</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_power_reset.html">wwctl power reset</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_power_soft.html">wwctl power soft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_power_status.html">wwctl power status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_profile.html">wwctl profile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_profile_add.html">wwctl profile add</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_profile_delete.html">wwctl profile delete</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_profile_edit.html">wwctl profile edit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_profile_list.html">wwctl profile list</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_profile_set.html">wwctl profile set</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_profile_unset.html">wwctl profile unset</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_server.html">wwctl server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_ssh.html">wwctl ssh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_upgrade.html">wwctl upgrade</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_upgrade_config.html">wwctl upgrade config</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_upgrade_nodes.html">wwctl upgrade nodes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_version.html">wwctl version</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Configuration Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/man5/nodes.conf.html">nodes.conf(5)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/man5/warewulf.conf.html">warewulf.conf(5)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Release Notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../release/v4.6.0.html">v4.6.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release/v4.6.1.html">v4.6.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release/v4.6.2.html">v4.6.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release/v4.6.3.html">v4.6.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release/v4.6.4.html">v4.6.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release/v4.6.5.html">v4.6.5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release/v4.7.0.html">v4.7.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release/v4.7.1.html">v4.7.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release/v4.7.2.html">v4.7.2</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Warewulf User Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">TPM (Trusted Platform Module)</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/warewulf/warewulf/blob/main/userdocs/nodes/tpm.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="tpm-trusted-platform-module">
+<span id="tpm"></span><h1>TPM (Trusted Platform Module)<a class="headerlink" href="#tpm-trusted-platform-module" title="Link to this heading"></a></h1>
+<p>Warewulf can use the TPM chip in each node to make sure a node’s runtime
+overlay is delivered only to the right machine, and only when that machine
+booted exactly what the Warewulf server sent it.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>TPM attestation is a technology preview. Its commands, state file and
+protocol may change in incompatible ways between releases. It has been
+tested on x86_64 nodes booting with GRUB. See <a class="reference internal" href="#what-is-and-is-not-protected">What is and is not
+protected</a> for its current limits.</p>
+</div>
+<section id="why-use-it">
+<h2>Why use it<a class="headerlink" href="#why-use-it" title="Link to this heading"></a></h2>
+<p>The runtime overlay often carries a node’s most sensitive files: SSH host keys,
+munge keys, credentials for site services. Without TPM support, any machine on
+the provisioning network that presents a node’s hardware address (and asset
+key, if one is set) can download that node’s runtime overlay.</p>
+<p>With TPM support enabled for a node, the Warewulf server sends the runtime
+overlay only after the node proves, with its TPM:</p>
+<ul class="simple">
+<li><p>that it is the same physical machine that was enrolled as that node, so a
+rogue or spoofed machine cannot impersonate it;</p></li>
+<li><p>that it booted the kernel and images the server sent, through the expected
+firmware and boot loader, so a tampered boot path is detected;</p></li>
+<li><p>that the proof is fresh, so a recording of an earlier boot cannot be
+replayed.</p></li>
+</ul>
+</section>
+<section id="how-it-works">
+<h2>How it works<a class="headerlink" href="#how-it-works" title="Link to this heading"></a></h2>
+<p>You do not need to know how TPMs work to use this feature, but the terms below
+appear in <code class="docutils literal notranslate"><span class="pre">wwctl</span></code> output and in logs.</p>
+<dl class="simple">
+<dt>TPM</dt><dd><p>A security chip on the motherboard (or built into the firmware). It holds
+keys that never leave it and records what the machine booted.</p>
+</dd>
+<dt>Measurement and PCRs</dt><dd><p>As a machine boots, each stage (firmware, boot loader) records a fingerprint
+(a SHA-256 hash) of what it loads next into the TPM’s <em>Platform
+Configuration Registers</em> (PCRs). A PCR can only be extended, never set or
+rewound, so its final value summarizes everything recorded into it. GRUB
+records each file it loads (the kernel, the images, <code class="docutils literal notranslate"><span class="pre">grub.cfg</span></code>) into PCR 9.</p>
+</dd>
+<dt>Event log</dt><dd><p>The list of everything that was measured, in order. Replaying the entries
+for PCR 9 must reproduce its value, which lets the server see each file GRUB
+measured. The firmware PCRs are compared by value with the enrollment, so
+their entries are shown for diagnosis but don’t need to replay.</p>
+</dd>
+<dt>Endorsement key (EK)</dt><dd><p>A key built into the TPM at manufacture. It identifies the TPM, and so the
+machine.</p>
+</dd>
+<dt>Quote</dt><dd><p>A statement of the current PCR values, signed inside the TPM. The server
+includes a random, single-use <em>nonce</em> in each request, and the quote must
+cover it, so every quote is fresh.</p>
+</dd>
+<dt>Enrollment</dt><dd><p>The first time a node attests, the server records its EK and the PCRs that
+describe its firmware and boot loader (its <em>baseline</em>: PCRs 0, 2, 4 and 7).
+Later attestations must match. Accepting the first TPM a node presents is
+called <em>trust on first use</em>; see <a class="reference internal" href="#enrollment-and-its-limits">Enrollment and its limits</a>. Enrollment
+completes only when the node uses the secret from that first attestation,
+which proves the quote came from the TPM holding that EK.</p>
+</dd>
+<dt>Secret</dt><dd><p>When a node’s attestation passes, the server sends it a secret encrypted so
+that only that node’s TPM can decrypt it. The node presents the secret to
+download its runtime overlay.</p>
+</dd>
+</dl>
+<div class="graphviz"><img src="../_images/graphviz-f3748b6520632c48f6ab8aac1761ef30f8cc774a.png" alt="digraph G {
+    node [shape=box];
+    rankdir=LR;
+    boot [label=&quot;node boots via GRUB;\nfiles measured into PCR 9&quot;];
+    req [label=&quot;wwclient requests\nruntime overlay&quot;];
+    nonce [label=&quot;server: 401, attest;\nnode gets a nonce&quot;];
+    quote [label=&quot;node sends quote\nand event log&quot;];
+    verify [label=&quot;server verifies: fresh, enrolled TPM,\nbaseline, boot files it sent&quot;];
+    secret [label=&quot;server sends secret\nonly that TPM can decrypt&quot;];
+    overlay [label=&quot;node fetches runtime\noverlay with the secret&quot;];
+    boot -&gt; req -&gt; nonce -&gt; quote -&gt; verify -&gt; secret -&gt; overlay;
+}" class="graphviz" /></div>
+<p>All of this is automatic. <code class="docutils literal notranslate"><span class="pre">wwclient</span></code> attests when the server asks it to,
+saves the secret in <code class="docutils literal notranslate"><span class="pre">/warewulf/secret</span></code> (readable only by root), and attests
+again whenever the server rejects the secret.</p>
+</section>
+<section id="requirements">
+<h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading"></a></h2>
+<ul>
+<li><p>TLS enabled on the Warewulf server (<code class="docutils literal notranslate"><span class="pre">warewulf:tls</span></code>). Without TLS, the
+server refuses the runtime overlay of every node that has TPM enabled.</p></li>
+<li><p>GRUB boot (<code class="docutils literal notranslate"><span class="pre">warewulf:grubboot</span></code>). GRUB is the boot loader that measures the
+files it loads. iPXE does not, so nodes booted by iPXE cannot attest.</p></li>
+<li><p>A TPM 2.0 enabled in each node’s firmware.</p></li>
+<li><p>GRUB with the <code class="docutils literal notranslate"><span class="pre">tpm</span></code> module built in. Distribution-signed GRUB builds
+include it on x86_64, and on aarch64 from EL10, but EL9’s signed aarch64 GRUB
+does not, so it measures nothing. Any other GRUB modules must also be built
+into the GRUB image: modules loaded at boot are measured too, but they are
+not files Warewulf sent, so attestation fails.</p>
+<p>The GRUB that measures is the one that loads the kernel. With TFTP boot,
+that is the server’s GRUB, which <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">configure</span> <span class="pre">tftp</span></code> copies from the
+server’s own operating system, unless the node chainloads the shim and GRUB
+from its image.</p>
+</li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">check</span></code> reports whether the server meets these requirements for the
+nodes that have TPM attestation enabled, and lists TPM changes awaiting
+approval.</p>
+</section>
+<section id="quickstart">
+<h2>Quickstart<a class="headerlink" href="#quickstart" title="Link to this heading"></a></h2>
+<p>Enable TLS and GRUB boot in <code class="docutils literal notranslate"><span class="pre">warewulf.conf</span></code>:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">warewulf</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">tls</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">grubboot</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</pre></div>
+</div>
+<p>Then enable TPM attestation on a profile or on individual nodes:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>wwctl<span class="w"> </span>profile<span class="w"> </span><span class="nb">set</span><span class="w"> </span>default<span class="w"> </span>--tpm<span class="o">=</span><span class="nb">true</span>
+<span class="c1"># or</span>
+wwctl<span class="w"> </span>node<span class="w"> </span><span class="nb">set</span><span class="w"> </span>n1<span class="w"> </span>--tpm<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+<p>Boot the nodes. Each enrolls on its first attestation. Check the result:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>wwctl<span class="w"> </span>node<span class="w"> </span>tpm<span class="w"> </span>list
+<span class="go">NODE  STATE     MANUFACTURER  EK (SHA256)          LAST ATTEST              SECRET</span>
+<span class="go">n1    ENROLLED  Infineon      3f2a9c0e4b1d7a65...  ok 2026-10-17 09:12:44   current</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">status</span></code> shows <code class="docutils literal notranslate"><span class="pre">TPM</span></code> in its SECURITY column for nodes whose
+runtime overlay was released after attestation.</p>
+</section>
+<section id="what-is-and-is-not-protected">
+<h2>What is and is not protected<a class="headerlink" href="#what-is-and-is-not-protected" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Only the runtime overlay is withheld until attestation. The kernel, image and
+system overlay are served as before, and are protected only by the asset key
+(if set). Keep secrets in the runtime overlay.</p></li>
+<li><p>The asset key is still checked for every request. TPM attestation is in
+addition to it, not instead of it.</p></li>
+<li><p>With dracut two-stage boot, GRUB measures the kernel and initramfs, but the
+image and system overlay that dracut downloads are not measured.</p></li>
+<li><p>The kernel command line and GRUB commands (measured into PCR 8) are not yet
+checked. Someone with console access could edit a GRUB menu entry without
+failing attestation; set a GRUB password to prevent menu edits.</p></li>
+</ul>
+<section id="enrollment-and-its-limits">
+<h3>Enrollment and its limits<a class="headerlink" href="#enrollment-and-its-limits" title="Link to this heading"></a></h3>
+<p>A node is enrolled with the first TPM that attests for it and proves it holds
+that TPM. If a different machine with its own TPM attests first, using the
+node’s hardware address and asset key, it is enrolled instead, and the real
+node is then refused. Check the EK fingerprints
+in <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">tpm</span> <span class="pre">list</span></code> after enabling TPM on new nodes. To compare a
+fingerprint on the node itself, hash the TPM’s endorsement public key, for
+example with <code class="docutils literal notranslate"><span class="pre">tpm2_readpublic</span></code>.</p>
+</section>
+</section>
+<section id="day-to-day-operations">
+<h2>Day-to-day operations<a class="headerlink" href="#day-to-day-operations" title="Link to this heading"></a></h2>
+<dl>
+<dt>Changing images and overlays</dt><dd><p>Nothing to do. The server records each file it sends, so a node that boots a
+new kernel or image attests normally.</p>
+</dd>
+<dt>Firmware updates and BIOS changes</dt><dd><p>A change to the firmware, option ROMs, boot loader or Secure Boot settings
+changes the baseline. The node’s next attestation is refused. <code class="docutils literal notranslate"><span class="pre">wwclient</span></code>
+then proves the change comes from the node’s own TPM, by decrypting a
+credential only that TPM can decrypt, and the server records the change as a
+<em>candidate</em>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>wwctl<span class="w"> </span>node<span class="w"> </span>tpm<span class="w"> </span>verify<span class="w"> </span>n1
+<span class="go">n1: CANDIDATE</span>
+<span class="go">  enrolled TPM:  Infineon, EK sha256 3f2a... (since 2026-09-01 10:02:11)</span>
+<span class="go">  candidate:     9c41d07be2a35f18: baseline_changed, PCRs [0] differ; Infineon, EK sha256 3f2a... (seen 2026-10-17 09:12:44)</span>
+<span class="go">                 if expected, accept it with: wwctl node tpm approve n1 --candidate 9c41d07be2a35f18</span>
+<span class="go">    PCR[0] changed:</span>
+<span class="go">      - EV_S_CRTM_VERSION 1.21.0 (5e1d2a8c4b7f0913)</span>
+<span class="go">      + EV_S_CRTM_VERSION 1.22.0 (a17c3e02d9b84f6e)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">verify</span></code> lists the event log entries that changed in each differing PCR,
+compared with the log from enrollment. Firmware PCRs are compared by value,
+so their log entries are a guide to what changed, not proof: a side whose
+entries don’t reproduce its PCR value is marked “unverified”.</p>
+<p>If the change is expected, approve it by its candidate ID. The node attests
+successfully on its next attempt (<code class="docutils literal notranslate"><span class="pre">wwclient</span></code> retries on its own):</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>wwctl<span class="w"> </span>node<span class="w"> </span>tpm<span class="w"> </span>approve<span class="w"> </span>n1<span class="w"> </span>--candidate<span class="w"> </span>9c41d07be2a35f18
+</pre></div>
+</div>
+<p>The ID makes sure you approve the change you inspected. Each confirmed change
+replaces the node’s candidate, so if the node has reported a different change
+since you ran <code class="docutils literal notranslate"><span class="pre">verify</span></code>, the ID no longer matches and approval fails; check
+the node again.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--all</span></code> approves firmware and boot loader changes (<code class="docutils literal notranslate"><span class="pre">baseline_changed</span></code>) on
+every node, or on the nodes you name, for example after updating the firmware
+across a rack. Because a change is recorded only after the node proves it
+came from its enrolled TPM, a <code class="docutils literal notranslate"><span class="pre">baseline_changed</span></code> candidate shows that TPM’s
+real measurements. <code class="docutils literal notranslate"><span class="pre">--all</span></code> still doesn’t pin each candidate, so use it right
+after a change you made.</p>
+<p>A change becomes a candidate only once the node confirms it, which
+<code class="docutils literal notranslate"><span class="pre">wwclient</span></code> does right after the refused attestation. If that confirmation
+hasn’t arrived, <code class="docutils literal notranslate"><span class="pre">approve</span></code> reports the change as not yet confirmed; run it
+again once <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">tpm</span> <span class="pre">list</span></code> shows <code class="docutils literal notranslate"><span class="pre">CANDIDATE</span></code>. An attestation that
+fails for another reason, such as <code class="docutils literal notranslate"><span class="pre">boot_files_unknown</span></code>, is never a
+candidate, and <code class="docutils literal notranslate"><span class="pre">approve</span></code> reports nothing to approve.</p>
+</dd>
+<dt>Replacing a node’s hardware</dt><dd><p>A new motherboard or TPM has a different EK, which is also recorded as a
+candidate (<code class="docutils literal notranslate"><span class="pre">ek_changed</span></code>). The proof shows only that the change came from
+<em>a</em> TPM, not that it is this node’s, so compare the candidate’s EK
+fingerprint with the new hardware before approving it by its candidate ID as
+above. <code class="docutils literal notranslate"><span class="pre">--all</span></code> never approves a different TPM.</p>
+</dd>
+<dt>Forcing a node to attest again</dt><dd><p><code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">tpm</span> <span class="pre">reset</span> <span class="pre">n1</span></code> discards the node’s secret; it attests again at
+its next runtime overlay request. <code class="docutils literal notranslate"><span class="pre">--enrollment</span></code> also forgets the enrolled
+TPM, so the next attestation enrolls whatever TPM the node presents.</p>
+</dd>
+</dl>
+</section>
+<section id="commands">
+<h2>Commands<a class="headerlink" href="#commands" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">tpm</span> <span class="pre">list</span> <span class="pre">[NODES]</span></code>: the TPM state of nodes. <code class="docutils literal notranslate"><span class="pre">--json</span></code> for
+scripts.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">tpm</span> <span class="pre">verify</span> <span class="pre">[NODES]</span></code>: details for each node, re-verifying the
+evidence behind its current secret. Evidence for a secret the node hasn’t
+used yet is marked “unconfirmed”. <code class="docutils literal notranslate"><span class="pre">--eventlog</span></code> (and <code class="docutils literal notranslate"><span class="pre">--pcr</span></code>) shows the
+measurements, noting for each PCR whether its entries reproduce its value. <code class="docutils literal notranslate"><span class="pre">--file</span> <span class="pre">FILE</span></code> does the same for a copy of a node’s state
+file, for example from a backup or another server.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">tpm</span> <span class="pre">approve</span> <span class="pre">NODE</span> <span class="pre">--candidate</span> <span class="pre">ID</span></code>: accept a node’s candidate.
+<code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">tpm</span> <span class="pre">approve</span> <span class="pre">--all</span> <span class="pre">[NODES]</span></code>: accept baseline changes in bulk.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">tpm</span> <span class="pre">reset</span> <span class="pre">[--enrollment]</span> <span class="pre">NODES</span></code>: make nodes attest again.</p></li>
+</ul>
+<p>The server keeps each node’s TPM state in
+<code class="docutils literal notranslate"><span class="pre">LOCALSTATEDIR/warewulf/tpm/NODE.json</span></code>, readable only by root. It holds no
+secrets: only hashes of issued secrets. <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">clean</span></code> removes the state of
+deleted nodes.</p>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
+<p>When attestation fails, <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">tpm</span> <span class="pre">list</span></code> and <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">tpm</span> <span class="pre">verify</span></code>
+show the reason, the node’s <code class="docutils literal notranslate"><span class="pre">wwclient</span></code> logs it, and <code class="docutils literal notranslate"><span class="pre">warewulfd</span></code> logs it
+with more detail. <code class="docutils literal notranslate"><span class="pre">wwclient</span></code> retries after 30 seconds, then less often.</p>
+<p>A successful attestation, or a changed TPM or baseline, is shown as the last
+attempt only once the node has proven it holds its TPM. Attempts that fail
+verification can’t prove where they came from, so they are shown as received:
+treat those as a diagnostic. The server keeps the evidence of the last failed
+attempt, and <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">tpm</span> <span class="pre">verify</span> <span class="pre">--eventlog</span></code> shows its event log, so you
+can see what the node measured without access to the node.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Reason</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">baseline_changed</span></code></p></td>
+<td><p>The firmware, option ROMs, boot loader or Secure Boot settings differ
+from enrollment. Approve the candidate if expected.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ek_changed</span></code></p></td>
+<td><p>A different TPM attested for this node. Approve if the hardware was
+replaced; otherwise investigate.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">boot_files_unknown</span></code></p></td>
+<td><p>The node booted a file this server did not send it: a different
+kernel, image or GRUB configuration, or a GRUB module loaded at boot.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">no_boot_files</span></code></p></td>
+<td><p>Nothing was measured into PCR 9: the node did not boot through GRUB
+(for example, it booted with iPXE or from local disk), or its GRUB has
+no <code class="docutils literal notranslate"><span class="pre">tpm</span></code> module.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">no_kernel_measurement</span></code></p></td>
+<td><p>GRUB measured files, but no kernel the server sent.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">eventlog_replay</span></code></p></td>
+<td><p>The event log does not reproduce the quoted PCR 9.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quote_invalid</span></code></p></td>
+<td><p>The quote is not a valid TPM signature over the server’s nonce.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ek_cert_mismatch</span></code></p></td>
+<td><p>The TPM’s EK certificate is for a different key.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bad_evidence</span></code></p></td>
+<td><p>The node sent malformed or incomplete data.</p></td>
+</tr>
+</tbody>
+</table>
+<p>To run an attestation by hand on a node, for example while debugging, stop
+the <code class="docutils literal notranslate"><span class="pre">wwclient</span></code> service first: with <code class="docutils literal notranslate"><span class="pre">warewulf:secure</span></code>, both use the same
+privileged source port, so a second <code class="docutils literal notranslate"><span class="pre">wwclient</span></code> can’t connect while the
+service runs.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>systemctl<span class="w"> </span>stop<span class="w"> </span>wwclient
+/warewulf/wwclient<span class="w"> </span>--attest
+systemctl<span class="w"> </span>start<span class="w"> </span>wwclient
+</pre></div>
+</div>
+<p>It prints whether attestation succeeded and saves the secret, but never prints
+the secret.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="disks.html" class="btn btn-neutral float-left" title="Provisioning disks" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../images/images.html" class="btn btn-neutral float-right" title="OS Images" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

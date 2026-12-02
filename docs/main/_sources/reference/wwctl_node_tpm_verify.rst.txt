@@ -1,0 +1,50 @@
+.. _wwctl_node_tpm_verify:
+
+wwctl node tpm verify
+---------------------
+
+Verify and describe the TPM state of nodes
+
+Synopsis
+~~~~~~~~
+
+
+Describe each node's TPM enrollment, any change awaiting approval, and its last
+attestation, and re-verify the evidence behind its runtime secret: the quote,
+the event log, and the boot files the server sent. Exits non-zero if any
+node's evidence fails to verify.
+
+With --file, do the same for TPM state files instead of configured nodes: copies
+of a node's state from the TPM state directory (LOCALSTATEDIR/warewulf/tpm/
+NODE.json), for example from a backup or another server.
+Node patterns are a comma-separated list of individual patterns.
+Each pattern can either be a full node name or a node range like node[01-03,05].
+
+::
+
+  wwctl node tpm verify [OPTIONS] [NODE NAME] | --file FILE
+
+Options
+~~~~~~~
+
+::
+
+      --eventlog       Show the event log
+      --file strings   Verify TPM state files instead of configured nodes (repeatable)
+  -h, --help           help for verify
+      --pcr ints       Show only these PCRs of the event log (comma separated)
+
+Options inherited from parent commands
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+::
+
+  -d, --debug                 Run with debugging messages enabled.
+  -v, --verbose               Run with increased verbosity.
+      --warewulfconf string   Set the warewulf configuration file
+
+SEE ALSO
+~~~~~~~~
+
+* :ref:`wwctl node tpm <wwctl_node_tpm>` 	 - Manage TPM attestation of nodes
+
