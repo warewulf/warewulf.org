@@ -360,7 +360,8 @@ building overlays for new nodes.</p>
 the Warewulf server during configuration. (Host overlays are used to
 configure external services on the server. See <a class="reference internal" href="../overlays/overlays.html#host-overlays"><span class="std std-ref">Host Overlays</span></a>.)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">warewulf:grubboot</span></code>: Controls whether iPXE (default) or GRUB is used as the
-network bootloader.</p></li>
+bootloader for PXE boot. UEFI HTTP boot always uses shim and GRUB, whatever
+this setting. (See <a class="reference internal" href="bootloaders.html#http-boot"><span class="std std-ref">HTTP boot</span></a>.)</p></li>
 </ul>
 </section>
 <section id="dhcp">

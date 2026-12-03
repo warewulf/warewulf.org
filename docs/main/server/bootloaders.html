@@ -80,9 +80,9 @@
 <li class="toctree-l2"><a class="reference internal" href="#booting-with-grub">Booting with GRUB</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#secure-boot">Secure boot</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#install-shim-and-efi">Install shim and efi</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#http-boot">HTTP boot</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="#http-boot">HTTP boot</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#two-stage-boot-dracut">Two-stage boot: dracut</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#network-configuration-in-the-dracut-initramfs">Network configuration in the dracut initramfs</a></li>
 </ul>
@@ -442,7 +442,8 @@ node authentication.</p>
 advantage that secure boot can be used. That means that only the signed kernel
 of a distribution can be booted. This can be a huge security benefit for some
 scenarios.</p>
-<p>In order to enable the grub boot method it has to be enabled in <code class="docutils literal notranslate"><span class="pre">warewulf.conf</span></code>.</p>
+<p>To use GRUB for PXE boot, enable it in <code class="docutils literal notranslate"><span class="pre">warewulf.conf</span></code>. (<a class="reference internal" href="#http-boot"><span class="std std-ref">HTTP boot</span></a>
+always uses GRUB, whatever this setting.)</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">warewulf</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">grubboot</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </pre></div>
@@ -484,11 +485,17 @@ booted by GRUB.</p>
 <p>These packages must also be installed on the Warewulf server host to enable
 node discovery using GRUB.</p>
 </section>
+</section>
 <section id="http-boot">
-<span id="id4"></span><h3>HTTP boot<a class="headerlink" href="#http-boot" title="Link to this heading"></a></h3>
-<p>Modern EFI systems have the possibility to directly boot per http. HTTP boot is
-part of the GRUB boot chain described above, and is not a separate bootloader.
-The node firmware fetches <code class="docutils literal notranslate"><span class="pre">shim.efi</span></code> over HTTP instead of TFTP, and the rest
+<span id="id4"></span><h2>HTTP boot<a class="headerlink" href="#http-boot" title="Link to this heading"></a></h2>
+<p>Warewulf also supports directly booting over HTTP from a modern EFI system.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Warewulf HTTP boot always uses shim and GRUB regardless of the
+<code class="docutils literal notranslate"><span class="pre">warewulf:grubboot</span></code> setting, so both must be installed in the node’s image
+(see <a class="reference internal" href="#booting-with-grub">Booting with GRUB</a>).</p>
+</div>
+<p>The node firmware fetches <code class="docutils literal notranslate"><span class="pre">shim.efi</span></code> over HTTP instead of TFTP, and the rest
 of the chain proceeds as it does for a TFTP-booted GRUB node. Warewulf does not
 serve an iPXE binary over HTTP, so HTTP boot cannot be used to start the iPXE
 boot method.</p>
@@ -509,15 +516,6 @@ directly from the node’s assigned image.</p>
 <p class="admonition-title">Note</p>
 <p>HTTP boot has the following limitations in the current implementation.</p>
 <ul class="simple">
-<li><p>The DHCP rule that hands out the HTTP boot URI is generated differently by
-each DHCP backend. With ISC <code class="docutils literal notranslate"><span class="pre">dhcpd</span></code> (the default) the rule is written
-only when <code class="docutils literal notranslate"><span class="pre">grubboot</span></code> is enabled, and it matches any <code class="docutils literal notranslate"><span class="pre">HTTPClient</span></code> vendor
-class, so the rule matches clients of any architecture. With <code class="docutils literal notranslate"><span class="pre">dnsmasq</span></code>
-the rule is always written, but it matches only the vendor class
-<code class="docutils literal notranslate"><span class="pre">HTTPClient:Arch:00016</span></code>, which is the <a class="reference external" href="https://www.iana.org/assignments/dhcpv6-parameters/dhcpv6-parameters.xhtml#processor-architecture">IANA processor architecture type</a>
-for “x64 uefi boot from http”. An aarch64 client booting over HTTP presents
-architecture type 19, “arm uefi 64 boot from http”, and is therefore not
-matched.</p></li>
 <li><p>The HTTP boot URI is built from the server’s IPv4 address, so HTTP boot
 requires an IPv4 address on the provisioning interface and is not usable on
 an IPv6-only Warewulf server.</p></li>
@@ -526,7 +524,6 @@ query parameter or, when that is absent, from a lookup of the client’s
 address in the IPv4 ARP cache. See <a class="reference internal" href="routes.html#server-routes"><span class="std std-ref">Server Routes</span></a> for details.</p></li>
 </ul>
 </div>
-</section>
 </section>
 <section id="two-stage-boot-dracut">
 <span id="booting-with-dracut"></span><h2>Two-stage boot: dracut<a class="headerlink" href="#two-stage-boot-dracut" title="Link to this heading"></a></h2>
