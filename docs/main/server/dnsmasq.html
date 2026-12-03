@@ -278,6 +278,13 @@ in <code class="docutils literal notranslate"><span class="pre">/etc/dnsmasq.con
 network, or remove/comment out the interface option entirely to enable
 listening on all interfaces.</p>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">ww4-listen.conf</span></code> sets a <code class="docutils literal notranslate"><span class="pre">listen-address</span></code> for the server’s <code class="docutils literal notranslate"><span class="pre">ipaddr</span></code> and
+<code class="docutils literal notranslate"><span class="pre">ipaddr6</span></code>. When <code class="docutils literal notranslate"><span class="pre">ipaddr6</span></code> is set, it also sets <code class="docutils literal notranslate"><span class="pre">interface=</span></code> to the server
+interface that holds that address, because <code class="docutils literal notranslate"><span class="pre">dnsmasq</span></code> sends IPv6 router
+advertisements and answers DHCPv6 only on interfaces named this way. If no
+interface that is up holds <code class="docutils literal notranslate"><span class="pre">ipaddr6</span></code> when <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">configure</span></code> runs, it falls
+back to <code class="docutils literal notranslate"><span class="pre">interface=*</span></code>, which serves every interface. Run <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">configure</span></code>
+again once the interface is up.</p>
 <p>Once the Warewulf configuration has been updated, re-deploy the configuration
 and restart <code class="docutils literal notranslate"><span class="pre">warewulfd</span></code>.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>wwctl<span class="w"> </span>configure<span class="w"> </span>--all
