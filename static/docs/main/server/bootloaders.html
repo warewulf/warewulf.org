@@ -619,8 +619,16 @@ boot ends in the dracut emergency shell with <code class="docutils literal notra
 </pre></div>
 </div>
 <p>That prints one line for the <code class="docutils literal notranslate"><span class="pre">:dracut</span></code> entry and one for <code class="docutils literal notranslate"><span class="pre">:dracut_static</span></code>.
-The latter builds its <code class="docutils literal notranslate"><span class="pre">ip=</span></code> argument from <code class="docutils literal notranslate"><span class="pre">ipaddr</span></code>, <code class="docutils literal notranslate"><span class="pre">gateway</span></code> and
-<code class="docutils literal notranslate"><span class="pre">netmask</span></code>, so it does not support a node that has only an <code class="docutils literal notranslate"><span class="pre">ipaddr6</span></code>.</p>
+The latter configures each device statically, with at most one <code class="docutils literal notranslate"><span class="pre">ip=</span></code> argument
+per device.</p>
+<p>When possible, a dual-stack device uses the same address family the node used to
+fetch its iPXE script.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A dual-stack device does not use both forms because dracut’s
+<code class="docutils literal notranslate"><span class="pre">network-legacy</span></code> backend refuses a second <code class="docutils literal notranslate"><span class="pre">ip=</span></code> argument for the same
+device and stops the boot.</p>
+</div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>When adjusting the method by hand in a copy of the template, prefer <code class="docutils literal notranslate"><span class="pre">auto6</span></code>
