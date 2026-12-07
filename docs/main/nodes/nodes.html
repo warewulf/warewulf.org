@@ -318,6 +318,8 @@ attributes with <code class="docutils literal notranslate"><span class="pre">wwc
 <h2>Setting Node Fields<a class="headerlink" href="#setting-node-fields" title="Link to this heading"></a></h2>
 <p>Node fields are set using the <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">set</span></code> command. A list of all
 available fields is available with <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">set</span> <span class="pre">--help</span></code>.</p>
+<p>When assigning an image with <code class="docutils literal notranslate"><span class="pre">--image</span></code>, the image must already exist in
+Warewulf. A missing image causes the command to exit before saving changes.</p>
 <p>You can also edit nodes as YAML data in an interactive editor using <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span>
 <span class="pre">edit</span></code>.</p>
 <section id="list-values">

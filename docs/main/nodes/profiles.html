@@ -299,6 +299,8 @@ make sense anywhere but a node (e.g., <code class="docutils literal notranslate"
 <span class="w">  </span>--netmask<span class="o">=</span><span class="m">255</span>.255.255.0
 </pre></div>
 </div>
+<p>When assigning an image with <code class="docutils literal notranslate"><span class="pre">--image</span></code>, the image must already exist in
+Warewulf. A missing image causes the command to exit before saving changes.</p>
 <section id="un-setting-profile-fields">
 <h3>Un-setting Profile Fields<a class="headerlink" href="#un-setting-profile-fields" title="Link to this heading"></a></h3>
 <p>Profile fields can be cleared using the <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">profile</span> <span class="pre">unset</span></code> command, which
