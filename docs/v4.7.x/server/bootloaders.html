@@ -7,7 +7,7 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bootloaders &mdash; Warewulf User Guide main documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
 
@@ -577,9 +577,10 @@ the dracut booting process.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">GrubMenuEntry</span></code> variable may be set at the node or profile level.</p>
 </div>
 <p>During boot, <code class="docutils literal notranslate"><span class="pre">warewulfd</span></code> will detect and dynamically serve an initramfs from a
-node’s image in much the same way that it can serve a kernel from an image. This
-image is loaded by iPXE (or GRUB) which directs dracut to fetch the node’s image
-during boot.</p>
+node’s image in much the same way that it can serve a kernel from an image. For
+example, <code class="docutils literal notranslate"><span class="pre">initramfs-5.14.0-741.24.1.el9_9.0.1.x86_64.img</span></code> matches kernel
+version <code class="docutils literal notranslate"><span class="pre">5.14.0-741.24.1</span></code>. This image is loaded by iPXE (or GRUB) which
+directs dracut to fetch the node’s image during boot.</p>
 <p>The wwinit module provisions to tmpfs. By default, tmpfs is permitted to use up
 to 50% of physical memory. This size limit may be adjusted using the kernel
 argument <code class="docutils literal notranslate"><span class="pre">wwinit.tmpfs.size</span></code>. (This parameter is passed to the <code class="docutils literal notranslate"><span class="pre">size</span></code> option
