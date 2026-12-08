@@ -420,17 +420,17 @@ use <code class="docutils literal notranslate"><span class="pre">wwctl</span> <s
 <p>Support for GRUB as a network bootloader (replacing iPXE) is available in
 Warewulf as a technology preview. GRUB is required for Secure Boot and TPM-based
 node authentication.</p>
-<div class="graphviz"><img src="../_images/graphviz-910d6af15a0ce31d51b37dcbfd16a1047b6cd034.png" alt="digraph G{
+<div class="graphviz"><img src="../_images/graphviz-58508789380784a7ce7b5169065e88da2f1a943f.png" alt="digraph G{
     node [shape=box];
     compound=true;
     edge [label2node=true]
     bios [shape=record label=&quot;{BIOS | boots from DHCP/next-server via TFTP}&quot;]
 
-    bios-&gt;shim [lhead=cluster1,label=&quot;shim.efi&quot;];
+    bios-&gt;shim [lhead=cluster1,label=&quot;TFTP&quot;];
     subgraph cluster1{
       label=&quot;Grub boot&quot;
-      shim[shape=record label=&quot;{shim.efi|from ww4 host}&quot;];
-      grub[shape=record label=&quot;{grubx64.efi | name hardcoded in shim.efi|from ww4 host}&quot;]
+      shim[shape=record label=&quot;{shim.efi (x86_64) or aarch64/shim.efi (aarch64)|from ww4 host}&quot;];
+      grub[shape=record label=&quot;{grubx64.efi, grubaa64.efi or grub.efi | name hardcoded in shim|from ww4 host}&quot;]
       shim-&gt;grub[label=&quot;TFTP&quot;];
       grubcfg[shape=record label=&quot;{grub.cfg|static under TFTP root}&quot;];
       grub-&gt;grubcfg[label=&quot;TFTP&quot;];
@@ -448,6 +448,17 @@ always uses GRUB, whatever this setting.)</p>
 <span class="w">  </span><span class="nt">grubboot</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </pre></div>
 </div>
+<p>For IPv4 PXE boot, install a matching shim and GRUB on the Warewulf server for
+each node architecture. Run <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">configure</span> <span class="pre">tftp</span></code> to deploy the bootloaders
+and <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">configure</span> <span class="pre">dhcp</span></code> to advertise the appropriate shim to each client.
+aarch64 clients load <code class="docutils literal notranslate"><span class="pre">warewulf/aarch64/shim.efi</span></code>. Its directory contains
+the ARM GRUB under both <code class="docutils literal notranslate"><span class="pre">grubaa64.efi</span></code> and <code class="docutils literal notranslate"><span class="pre">grub.efi</span></code> because the filename
+built into shim varies by distribution. By default, <code class="docutils literal notranslate"><span class="pre">aarch64/grub.cfg</span></code> links
+to <code class="docutils literal notranslate"><span class="pre">../grub.cfg</span></code>. For TPM-based node authentication, use the shared
+<code class="docutils literal notranslate"><span class="pre">warewulf/grub.cfg</span></code> on both architectures. Warewulf records this file when
+the node fetches its GRUB configuration over HTTP. When both architectures
+are available, <code class="docutils literal notranslate"><span class="pre">warewulf/shim.efi</span></code> and <code class="docutils literal notranslate"><span class="pre">warewulf/grub.efi</span></code> hold the
+x86_64 binaries.</p>
 <p>Nodes which are not known to Warewulf are booted with the shim/grub from the
 Warewulf server host.</p>
 <section id="secure-boot">
