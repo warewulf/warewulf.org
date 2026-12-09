@@ -66,6 +66,7 @@
 <li class="toctree-l1"><a class="reference internal" href="networking.html">Networking</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Using dnsmasq</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#router-advertisements">Router Advertisements</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="security.html">Security</a></li>
@@ -291,6 +292,29 @@ and restart <code class="docutils literal notranslate"><span class="pre">warewul
 systemctl<span class="w"> </span>restart<span class="w"> </span>warewulfd.service
 </pre></div>
 </div>
+</section>
+<section id="router-advertisements">
+<h2>Router Advertisements<a class="headerlink" href="#router-advertisements" title="Link to this heading"></a></h2>
+<p>When IPv6 is configured, the generated <code class="docutils literal notranslate"><span class="pre">ww4-hosts.conf</span></code> enables dnsmasq’s
+Router Advertisements (<code class="docutils literal notranslate"><span class="pre">enable-ra</span></code>): dnsmasq advertises the provisioning
+prefix and acts as the default router. On a network where an upstream router
+already sends Router Advertisements, two RA sources on the same segment can
+lead to unexpected client addressing and routing. The <code class="docutils literal notranslate"><span class="pre">dhcp:ra</span></code> setting in
+<code class="docutils literal notranslate"><span class="pre">warewulf.conf</span></code> selects where RAs come from (it has no effect with the ISC
+<code class="docutils literal notranslate"><span class="pre">dhcpd</span></code> server, which never sends RAs):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">warewulf</span></code> (default): dnsmasq sends RAs and is the default router.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">warewulf-no-default-route</span></code>: dnsmasq sends RAs with a router lifetime of 0
+(<code class="docutils literal notranslate"><span class="pre">ra-param=*,0,0</span></code>), so clients do not use the Warewulf server as their
+default gateway, while the RAs still carry the M or O flag that iPXE needs
+before it starts DHCPv6.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">upstream</span></code>: Warewulf sends no RAs. The upstream router must set the M flag
+(when <code class="docutils literal notranslate"><span class="pre">range6</span> <span class="pre">start</span></code>/<code class="docutils literal notranslate"><span class="pre">range6</span> <span class="pre">end</span></code> are configured, or <code class="docutils literal notranslate"><span class="pre">dhcp:template</span></code>
+is <code class="docutils literal notranslate"><span class="pre">static</span></code> and nodes have IPv6 addresses) or the O flag (otherwise) in
+its RAs, or iPXE never requests DHCPv6 and boot fails with <code class="docutils literal notranslate"><span class="pre">Nothing</span> <span class="pre">to</span>
+<span class="pre">boot:</span> <span class="pre">No</span> <span class="pre">such</span> <span class="pre">file</span> <span class="pre">or</span> <span class="pre">directory</span></code>.</p></li>
+</ul>
+<p>See <a class="reference internal" href="configuration.html#server-configuration"><span class="std std-ref">the configuration reference</span></a> for details.</p>
 </section>
 </section>
 

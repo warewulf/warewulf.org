@@ -104,6 +104,19 @@ inform how **wwctl-configure(1)** should configure the DHCP service.
 
    Default: true
 
+**ra**
+   Selects where IPv6 Router Advertisements come from on the
+   provisioning network. Valid values are **warewulf** (default: the
+   Warewulf server acts as the default router),
+   **warewulf-no-default-route** (dnsmasq sends Router Advertisements
+   with a router lifetime of 0), or **upstream** (Warewulf sends no
+   Router Advertisements). See the documentation for more information.
+
+   This setting only affects the **dnsmasq** backend; the ISC **dhcpd**
+   server does not send Router Advertisements.
+
+   Default: warewulf
+
 **range start**
    An IP address which defines the start of a dynamic address range
    which can be used when configuring the DHCP service. Provided to the

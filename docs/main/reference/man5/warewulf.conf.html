@@ -321,6 +321,16 @@ inform how <strong>wwctl-configure(1)</strong> should configure the DHCP service
 <strong>wwctl-configure(1)</strong>.</p>
 <p>Default: true</p>
 </dd>
+<dt><strong>ra</strong></dt><dd><p>Selects where IPv6 Router Advertisements come from on the
+provisioning network. Valid values are <strong>warewulf</strong> (default: the
+Warewulf server acts as the default router),
+<strong>warewulf-no-default-route</strong> (dnsmasq sends Router Advertisements
+with a router lifetime of 0), or <strong>upstream</strong> (Warewulf sends no
+Router Advertisements). See the documentation for more information.</p>
+<p>This setting only affects the <strong>dnsmasq</strong> backend; the ISC <strong>dhcpd</strong>
+server does not send Router Advertisements.</p>
+<p>Default: warewulf</p>
+</dd>
 <dt><strong>range start</strong></dt><dd><p>An IP address which defines the start of a dynamic address range
 which can be used when configuring the DHCP service. Provided to the
 host overlays as the variable <strong>$.Dhcp.RangeStart</strong>, typically for
