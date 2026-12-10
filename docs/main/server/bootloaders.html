@@ -507,9 +507,14 @@ node discovery using GRUB.</p>
 (see <a class="reference internal" href="#booting-with-grub">Booting with GRUB</a>).</p>
 </div>
 <p>The node firmware fetches <code class="docutils literal notranslate"><span class="pre">shim.efi</span></code> over HTTP instead of TFTP, and the rest
-of the chain proceeds as it does for a TFTP-booted GRUB node. Warewulf does not
-serve an iPXE binary over HTTP, so HTTP boot cannot be used to start the iPXE
-boot method.</p>
+of the chain proceeds as it does for a TFTP-booted GRUB node. Warewulf also
+serves the configured iPXE EFI binaries over HTTP at <code class="docutils literal notranslate"><span class="pre">/efiboot/&lt;path&gt;</span></code>,
+where <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> is the <code class="docutils literal notranslate"><span class="pre">tftp.ipxe</span></code> value (e.g.
+<code class="docutils literal notranslate"><span class="pre">/efiboot/arm64-efi/snponly.efi</span></code>), from the iPXE source directory and
+without node identification or asset key; a DHCP rule
+that hands UEFI HTTP boot clients this URL starts iPXE instead of shim and
+GRUB. Each binary must be a regular file under <code class="docutils literal notranslate"><span class="pre">paths.ipxesource</span></code>, or a
+symlink that resolves within it.</p>
 <p>The flow diagram is the following:</p>
 <div class="graphviz"><img src="../_images/graphviz-87db61ce4ce3d0df3d1e943f16370ac1130d32b7.png" alt="digraph G{
     node [shape=box];
