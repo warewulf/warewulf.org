@@ -284,11 +284,15 @@ It is recommended not to change this so there is no misalignment with
 node’s expectations of how to contact the Warewulf service.</p>
 <p>Default: 9873</p>
 </dd>
-<dt><strong>secure</strong></dt><dd><p>When true, this limits the Warewulf server to only respond to runtime
-overlay requests originating from a privileged port. This prevents
-non-root users from requesting the runtime overlay, which may contain
-sensitive information.</p>
-<p>When true, wwclient uses TCP port 987.</p>
+<dt><strong>secure</strong></dt><dd><p>Selects the routes that only respond to requests originating from a
+privileged (&lt; 1024) port: <strong>runtime</strong>, <strong>system</strong>, and <strong>files</strong>.
+This prevents non-root users from requesting content that may contain
+sensitive information. <strong>true</strong> (also used when unset or null)
+secures runtime and files; <strong>false</strong> secures none; <strong>all</strong> secures
+every route; a list secures the named routes. Securing system
+requires the two-stage dracut boot. The <strong>secure files</strong> setting is
+deprecated.</p>
+<p>When runtime is secured, wwclient uses TCP port 987.</p>
 <p>Changing this option requires rebuilding node overlays and rebooting
 compute nodes, to configure them to use a privileged port.</p>
 <p>Default: true</p>
