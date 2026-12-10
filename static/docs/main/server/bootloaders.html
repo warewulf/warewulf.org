@@ -602,6 +602,11 @@ node’s image in much the same way that it can serve a kernel from an image. Fo
 example, <code class="docutils literal notranslate"><span class="pre">initramfs-5.14.0-741.24.1.el9_9.0.1.x86_64.img</span></code> matches kernel
 version <code class="docutils literal notranslate"><span class="pre">5.14.0-741.24.1</span></code>. This image is loaded by iPXE (or GRUB) which
 directs dracut to fetch the node’s image during boot.</p>
+<p>The wwinit module fetches the system and runtime overlays from a privileged
+(&lt; 1024) TCP port, so the two-stage boot works when <code class="docutils literal notranslate"><span class="pre">warewulf:secure</span></code>
+includes <code class="docutils literal notranslate"><span class="pre">system</span></code>. Single-stage iPXE and GRUB boots cannot do this. Rebuild
+any initramfs built with an earlier <code class="docutils literal notranslate"><span class="pre">warewulf-dracut</span></code> package before
+securing <code class="docutils literal notranslate"><span class="pre">system</span></code>.</p>
 <p>The wwinit module provisions to tmpfs. By default, tmpfs is permitted to use up
 to 50% of physical memory. This size limit may be adjusted using the kernel
 argument <code class="docutils literal notranslate"><span class="pre">wwinit.tmpfs.size</span></code>. (This parameter is passed to the <code class="docutils literal notranslate"><span class="pre">size</span></code> option

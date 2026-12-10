@@ -263,10 +263,12 @@ runtime overlay only to the enrolled machine, and only after it proves it
 booted the kernel and images the server sent. This requires TLS and GRUB
 boot. It is in addition to the asset key, which is still checked. See
 <a class="reference internal" href="../nodes/tpm.html#tpm"><span class="std std-ref">TPM</span></a> for more information.</p></li>
-<li><p>If the Warewulf server is configured with <code class="docutils literal notranslate"><span class="pre">warewulf:secure:</span> <span class="pre">true</span></code>, then it
-will only provide the runtime overlay to a <code class="docutils literal notranslate"><span class="pre">wwclient</span></code> communicating from a
-privileged (&lt; 1024) TCP port. This prevents unprivileged cluster users from
-being able to retrieve the runtime overlay.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">warewulf:secure</span></code> selects which of the runtime overlay, the system overlay,
+and the <code class="docutils literal notranslate"><span class="pre">/files/</span></code> route accept requests only from a privileged (&lt; 1024) TCP
+port. The default, <code class="docutils literal notranslate"><span class="pre">true</span></code>, secures the runtime overlay and <code class="docutils literal notranslate"><span class="pre">/files/</span></code>.
+This prevents unprivileged cluster users from retrieving them. Securing the
+system overlay requires the two-stage dracut boot. See
+<a class="reference internal" href="routes.html#server-routes-security"><span class="std std-ref">Security</span></a>.</p></li>
 <li><p>When the nodes are booted via <code class="docutils literal notranslate"><span class="pre">shim</span></code> and <code class="docutils literal notranslate"><span class="pre">grub</span></code> Secure Boot can be enabled.
 This means that the nodes only boot the kernel which is provided by the
 distributor and also custom complied modules can’t be loaded.</p></li>

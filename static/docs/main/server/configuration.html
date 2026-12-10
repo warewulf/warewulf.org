@@ -333,22 +333,78 @@ be omitted.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">warewulf:port</span></code>: This is the port that the Warewulf web server will be
 listening on. It is recommended not to change this so there is no misalignment
 with node’s expectations of how to contact the Warewulf service.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">warewulf:secure</span></code>: When <code class="docutils literal notranslate"><span class="pre">true</span></code>, this limits the Warewulf server to only
-respond to runtime overlay requests originating from a privileged port. This
-prevents non-root users from requesting the runtime overlay, which may contain
-sensitive information.</p>
-<p>When <code class="docutils literal notranslate"><span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">wwclient</span></code> uses TCP port 987 by default. (A different port
-can be specified at <code class="docutils literal notranslate"><span class="pre">wwclient:port</span></code>.)</p>
+<li><p><code class="docutils literal notranslate"><span class="pre">warewulf:secure</span></code>: Selects the routes that only respond to requests
+originating from a privileged (&lt; 1024) TCP port. This prevents non-root users
+on a node from requesting content that may contain sensitive information.
+The value may be:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">true</span></code> (the default, also used when the value is unset or null): secures
+<code class="docutils literal notranslate"><span class="pre">runtime</span></code> and <code class="docutils literal notranslate"><span class="pre">files</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">false</span></code>: secures no routes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">all</span></code>: secures every route listed below, including routes added in later
+releases.</p></li>
+<li><p>A list of routes:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">runtime</span></code>: the runtime overlay (<code class="docutils literal notranslate"><span class="pre">/runtime/</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">system</span></code>: the system overlay (<code class="docutils literal notranslate"><span class="pre">/system/</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">files</span></code>: the <code class="docutils literal notranslate"><span class="pre">/files/</span></code> route.</p></li>
+</ul>
+</li>
+</ul>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">warewulf</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">secure</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">runtime</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">system</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Value</p></th>
+<th class="head"><p>Runtime overlay</p></th>
+<th class="head"><p>System overlay</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">/files/</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">false</span></code>, or <code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>any port</p></td>
+<td><p>any port</p></td>
+<td><p>any port</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> (default when unset)</p></td>
+<td><p>privileged</p></td>
+<td><p>any port</p></td>
+<td><p>privileged</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">all</span></code></p></td>
+<td><p>privileged</p></td>
+<td><p>privileged</p></td>
+<td><p>privileged</p></td>
+</tr>
+<tr class="row-odd"><td><p>a list</p></td>
+<td><p>privileged if listed</p></td>
+<td><p>privileged if listed</p></td>
+<td><p>privileged if listed</p></td>
+</tr>
+</tbody>
+</table>
+<p>Securing <code class="docutils literal notranslate"><span class="pre">system</span></code> requires the two-stage dracut boot (see
+<a class="reference internal" href="bootloaders.html#booting-with-dracut"><span class="std std-ref">Two-stage boot: dracut</span></a>). iPXE and GRUB cannot fetch the system overlay
+from a privileged port, so single-stage boots fail when <code class="docutils literal notranslate"><span class="pre">system</span></code> is
+secured. <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">check</span></code> reports nodes that do not boot two-stage.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">runtime</span></code> is secured, <code class="docutils literal notranslate"><span class="pre">wwclient</span></code> uses TCP port 987 by default. (A
+different port can be specified at <code class="docutils literal notranslate"><span class="pre">wwclient:port</span></code>.)</p>
 <p>Changing this option requires rebuilding node overlays and rebooting compute
 nodes to configure them to use a privileged port for <code class="docutils literal notranslate"><span class="pre">wwclient</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">wwclient</span></code> from earlier releases cannot read <code class="docutils literal notranslate"><span class="pre">all</span></code> or a list. Rebuild or
+delete any site-cloned <code class="docutils literal notranslate"><span class="pre">wwclient</span></code> overlay before using these forms.</p>
 </li>
-<li><p><code class="docutils literal notranslate"><span class="pre">warewulf:secure</span> <span class="pre">files</span></code>: Controls whether the <code class="docutils literal notranslate"><span class="pre">/files/</span></code> route requires
-requests to originate from a privileged port. When unset, this inherits from
-<code class="docutils literal notranslate"><span class="pre">warewulf:secure</span></code>.</p>
-<p>Set to <code class="docutils literal notranslate"><span class="pre">false</span></code> when <code class="docutils literal notranslate"><span class="pre">warewulf:secure</span></code> is <code class="docutils literal notranslate"><span class="pre">true</span></code> to allow unprivileged
-clients (e.g. scripts or services not running as root) to fetch files from
-this route without requiring a privileged source port.</p>
-</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">warewulf:secure</span> <span class="pre">files</span></code>: Deprecated. Include or omit <code class="docutils literal notranslate"><span class="pre">files</span></code> in
+<code class="docutils literal notranslate"><span class="pre">warewulf:secure</span></code> instead. When set, it overrides whether <code class="docutils literal notranslate"><span class="pre">files</span></code> is
+secured. <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">upgrade</span> <span class="pre">config</span></code> folds it into <code class="docutils literal notranslate"><span class="pre">warewulf:secure</span></code>. If
+folding changes which routes are secured, <code class="docutils literal notranslate"><span class="pre">warewulf:secure</span></code> becomes a list.
+For example, <code class="docutils literal notranslate"><span class="pre">all</span></code> with <code class="docutils literal notranslate"><span class="pre">secure</span> <span class="pre">files:</span> <span class="pre">false</span></code> becomes <code class="docutils literal notranslate"><span class="pre">[runtime,</span>
+<span class="pre">system]</span></code>, which does not include routes added in later releases.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">warewulf:update</span> <span class="pre">interval</span></code>: This defines the frequency (in seconds) with
 which the Warewulf client on the compute node fetches overlay updates.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">warewulf:autobuild</span> <span class="pre">overlays</span></code>: Controls whether per-node overlays will
@@ -587,13 +643,10 @@ provisioned node.</p></li>
 <span class="w">  </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">987</span>
 </pre></div>
 </div>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">wwclient:port</span></code>: The source port used by <code class="docutils literal notranslate"><span class="pre">wwclient</span></code>. By default an
-ephemeral port is selected; but <code class="docutils literal notranslate"><span class="pre">warewulf.conf:warewulf:secure:</span> <span class="pre">true</span></code>
-requires a known privileged port.</p>
-<p><code class="docutils literal notranslate"><span class="pre">wwclient</span></code> will use the TCP port “987” by default if <code class="docutils literal notranslate"><span class="pre">secure:</span> <span class="pre">true</span></code>; but,
-if that port is otherwise in use, a different port may be specified.</p>
-</li>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">wwclient:port</span></code>: The source port used by <code class="docutils literal notranslate"><span class="pre">wwclient</span></code>. Defaults to 987 when
+<code class="docutils literal notranslate"><span class="pre">warewulf:secure</span></code> includes <code class="docutils literal notranslate"><span class="pre">runtime</span></code> (a privileged port is required),
+otherwise an ephemeral port. Specify a different port if 987 is in use.</p></li>
 </ul>
 </section>
 <section id="api">
