@@ -66,6 +66,7 @@
 <li class="toctree-l1"><a class="reference internal" href="networking.html">Networking</a></li>
 <li class="toctree-l1"><a class="reference internal" href="dnsmasq.html">Using dnsmasq</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Security</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#reporting-security-vulnerabilities">Reporting Security Vulnerabilities</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#provisioning-security">Provisioning Security</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#selinux">SELinux</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#firewalld">firewalld</a></li>
@@ -237,6 +238,13 @@
 <p>While certain parallelization and high performance library capabilities still
 require lowering the security threshold within a cluster, Warewulf strives to
 support good security practices within the cluster wherever possible.</p>
+<section id="reporting-security-vulnerabilities">
+<h2>Reporting Security Vulnerabilities<a class="headerlink" href="#reporting-security-vulnerabilities" title="Link to this heading"></a></h2>
+<p>Report security vulnerabilities in Warewulf privately, through <a class="reference external" href="https://github.com/warewulf/warewulf/security/advisories/new">GitHub</a>, not in a
+public issue. Security fixes are made for the latest minor release series. The
+<a class="reference external" href="https://github.com/warewulf/warewulf/blob/main/SECURITY.md">security policy</a>
+describes how reports are handled.</p>
+</section>
 <section id="provisioning-security">
 <h2>Provisioning Security<a class="headerlink" href="#provisioning-security" title="Link to this heading"></a></h2>
 <p>Provisioning is, by default, a relatively “insecure” process: there is generally
