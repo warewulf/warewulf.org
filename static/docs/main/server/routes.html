@@ -443,16 +443,28 @@ from the node’s assigned image.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">grub.cfg</span></code>: Serves a rendered GRUB configuration file from
 <code class="docutils literal notranslate"><span class="pre">/etc/warewulf/grub/grub.cfg.ww</span></code>. The configuration is rendered as a Go
 template for the identified node.</p></li>
+<li><p>The paths of the configured iPXE binaries (<code class="docutils literal notranslate"><span class="pre">warewulf.conf</span></code>’s
+<code class="docutils literal notranslate"><span class="pre">tftp.ipxe</span></code> values, matched in full, e.g.
+<code class="docutils literal notranslate"><span class="pre">/efiboot/arm64-efi/snponly.efi</span></code>): Serves the iPXE binary from the iPXE
+source directory (<code class="docutils literal notranslate"><span class="pre">paths.ipxesource</span></code>). Unlike the files above, iPXE
+binaries are the same for every node and are served without node
+identification, and an anonymous download is not recorded in the node
+status. Only binaries configured with relative paths are served; values
+given as absolute paths are available over TFTP only. Binaries are read
+directly from <code class="docutils literal notranslate"><span class="pre">paths.ipxesource</span></code>, not from the TFTP copies, so each must
+be a regular file there or a symlink that resolves within that directory.</p></li>
 </ul>
+<p><code class="docutils literal notranslate"><span class="pre">/efiboot/</span></code> file requests do not require an asset key.</p>
 <p>Because <code class="docutils literal notranslate"><span class="pre">shim.efi</span></code> resolves subsequent files relative to its own load URL,
 GRUB and <code class="docutils literal notranslate"><span class="pre">grub.cfg</span></code> are also fetched from the <code class="docutils literal notranslate"><span class="pre">/efiboot/</span></code> path. The
 <code class="docutils literal notranslate"><span class="pre">grub.cfg</span></code> served by this route uses <code class="docutils literal notranslate"><span class="pre">${net_default_mac}</span></code> to embed the
 node’s wwid in all further provisioning URLs, directing subsequent requests
 to the per-node <code class="docutils literal notranslate"><span class="pre">/grub/{wwid}</span></code> route.</p>
-<p><strong>Query parameters:</strong> <code class="docutils literal notranslate"><span class="pre">assetkey</span></code>, <code class="docutils literal notranslate"><span class="pre">uuid</span></code>, <code class="docutils literal notranslate"><span class="pre">wwid</span></code>, <code class="docutils literal notranslate"><span class="pre">file</span></code></p>
+<p><strong>Query parameters:</strong> <code class="docutils literal notranslate"><span class="pre">uuid</span></code>, <code class="docutils literal notranslate"><span class="pre">wwid</span></code>, <code class="docutils literal notranslate"><span class="pre">file</span></code></p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">file</span></code>: The EFI file to serve (<code class="docutils literal notranslate"><span class="pre">shim.efi</span></code>, <code class="docutils literal notranslate"><span class="pre">grub.efi</span></code>, or <code class="docutils literal notranslate"><span class="pre">grub.cfg</span></code>).
-Used when the file name is not embedded in the URL path.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">file</span></code>: The EFI file to serve (<code class="docutils literal notranslate"><span class="pre">shim.efi</span></code>, a GRUB binary, <code class="docutils literal notranslate"><span class="pre">grub.cfg</span></code>,
+or a configured iPXE binary path). Used when the file name is not embedded
+in the URL path.</p></li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -581,7 +593,7 @@ server will only respond to provisioning requests that include a matching
 <code class="docutils literal notranslate"><span class="pre">?assetkey=</span></code> query parameter. Requests with a missing or incorrect asset key
 receive <code class="docutils literal notranslate"><span class="pre">401</span> <span class="pre">Unauthorized</span></code>. The asset key is typically a hardware-level
 firmware string (an “asset tag”) that is accessible only with root or physical
-access.</p>
+access. <code class="docutils literal notranslate"><span class="pre">/efiboot/</span></code> files are served without an asset key.</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>wwctl<span class="w"> </span>node<span class="w"> </span><span class="nb">set</span><span class="w"> </span>node01<span class="w"> </span>--assetkey<span class="w"> </span><span class="s2">&quot;SYSTEM-ASSET-TAG&quot;</span>
 </pre></div>
 </div>
