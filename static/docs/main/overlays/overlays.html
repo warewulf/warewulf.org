@@ -560,7 +560,11 @@ be set via an overlay in <code class="docutils literal notranslate"><span class=
 <p>The default wwclient overlay contains a <code class="docutils literal notranslate"><span class="pre">wwclient</span></code> executable compiled for the
 same architecture as the Warewulf server. Architecture-specific wwclient.aarch64
 and wwclient.x86_64 overlays are available as well. This supports using wwclient
-on cluster nodes with a different architecture than the Warewulf server.</p>
+on cluster nodes with a different architecture than the Warewulf server.
+<code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">check</span></code> reports nodes whose <code class="docutils literal notranslate"><span class="pre">wwclient</span></code> binary (from the last of the
+node’s system or runtime overlays that has one) is built for a different
+architecture than the node’s kernel, and suggests the matching
+architecture-specific overlay.</p>
 <p><code class="docutils literal notranslate"><span class="pre">wwclient</span></code> also provides <code class="docutils literal notranslate"><span class="pre">overlay-diff</span></code> to capture a baseline snapshot and
 later compare a source directory against that baseline. This reports
 deterministic file-level differences and is useful when creating or validating
