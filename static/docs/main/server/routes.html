@@ -559,6 +559,12 @@ parameter must be present and match; a missing key returns
 </div>
 <p>Directory listing is disabled; requests for a directory path return
 <code class="docutils literal notranslate"><span class="pre">404</span> <span class="pre">Not</span> <span class="pre">Found</span></code>.</p>
+<p>Only relative symbolic links that resolve to a path inside the files
+directory are followed. A file reached through an absolute link, even one that
+points inside the files directory, or through a link that leads outside it,
+returns <code class="docutils literal notranslate"><span class="pre">404</span> <span class="pre">Not</span> <span class="pre">Found</span></code>, both as a raw file and with <code class="docutils literal notranslate"><span class="pre">?render</span></code>. Use relative
+links within the files directory, and to serve a file from elsewhere on the
+server, copy it into the files directory.</p>
 <p><strong>Template rendering:</strong> Adding the <code class="docutils literal notranslate"><span class="pre">?render</span></code> query parameter renders the file
 as a Go template for the identified node, with the same template functions and
 data available as in overlay templates. Without <code class="docutils literal notranslate"><span class="pre">?render</span></code>, files are returned
