@@ -310,6 +310,19 @@ Warewulf server. When disabled, these services’ configuration files
 will not be updated by <strong>wwctl-configure(1)</strong>.</p>
 <p>Default: true</p>
 </dd>
+<dt><strong>grubboot</strong></dt><dd><p>Controls whether iPXE (default) or GRUB is used as the network
+bootloader for clients that boot via TFTP.</p>
+<p>Default: false</p>
+</dd>
+<dt><strong>http boot</strong></dt><dd><p>Chooses what UEFI HTTP boot clients start: <strong>grub</strong> (the default)
+boots the shim/GRUB chain, <strong>ipxe</strong> hands out an iPXE binary served
+over HTTP. Only affects clients that boot via UEFI HTTP boot. With
+<strong>ipxe</strong>, only x86-64 (architecture type 16) and arm64 (architecture
+type 19) HTTP boot clients receive an iPXE URL; HTTP boot clients of
+other architectures get no boot file. Any other value is ignored with
+a warning and <strong>grub</strong> is used.</p>
+<p>Default: grub</p>
+</dd>
 <dt><strong>datastore</strong></dt><dd><p>The location where Warewulf caches and stores OCI data.</p>
 <p>Default: /var/lib/warewulf</p>
 </dd>

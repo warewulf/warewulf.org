@@ -499,23 +499,16 @@ node discovery using GRUB.</p>
 </section>
 <section id="http-boot">
 <span id="id4"></span><h2>HTTP boot<a class="headerlink" href="#http-boot" title="Link to this heading"></a></h2>
-<p>Warewulf also supports directly booting over HTTP from a modern EFI system.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Warewulf HTTP boot always uses shim and GRUB regardless of the
-<code class="docutils literal notranslate"><span class="pre">warewulf:grubboot</span></code> setting, so both must be installed in the node’s image
-(see <a class="reference internal" href="#booting-with-grub">Booting with GRUB</a>).</p>
+<p>Warewulf also supports directly booting over HTTP from a modern EFI system.
+HTTP boot starts either shim and GRUB (the default) or iPXE, chosen by the
+<code class="docutils literal notranslate"><span class="pre">warewulf:http</span> <span class="pre">boot</span></code> setting:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">warewulf</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">http boot</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ipxe</span>
+</pre></div>
 </div>
-<p>The node firmware fetches <code class="docutils literal notranslate"><span class="pre">shim.efi</span></code> over HTTP instead of TFTP, and the rest
-of the chain proceeds as it does for a TFTP-booted GRUB node. Warewulf also
-serves the configured iPXE EFI binaries over HTTP at <code class="docutils literal notranslate"><span class="pre">/efiboot/&lt;path&gt;</span></code>,
-where <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> is the <code class="docutils literal notranslate"><span class="pre">tftp.ipxe</span></code> value (e.g.
-<code class="docutils literal notranslate"><span class="pre">/efiboot/arm64-efi/snponly.efi</span></code>), from the iPXE source directory and
-without node identification or asset key; a DHCP rule
-that hands UEFI HTTP boot clients this URL starts iPXE instead of shim and
-GRUB. Each binary must be a regular file under <code class="docutils literal notranslate"><span class="pre">paths.ipxesource</span></code>, or a
-symlink that resolves within it.</p>
-<p>The flow diagram is the following:</p>
+<p>With the default <code class="docutils literal notranslate"><span class="pre">grub</span></code>, the node firmware fetches <code class="docutils literal notranslate"><span class="pre">shim.efi</span></code> over HTTP
+instead of TFTP, and the rest of the chain proceeds as it does for a
+TFTP-booted GRUB node. The boot flow is:</p>
 <div class="graphviz"><img src="../_images/graphviz-87db61ce4ce3d0df3d1e943f16370ac1130d32b7.png" alt="digraph G{
     node [shape=box];
     efi [shape=record label=&quot;{EFI|boots from URI defined in filename}&quot;];
@@ -530,14 +523,35 @@ symlink that resolves within it.</p>
 directly from the node’s assigned image.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">grub</span></code>, Warewulf HTTP boot uses shim and GRUB regardless of the
+<code class="docutils literal notranslate"><span class="pre">warewulf:grubboot</span></code> setting, so both must be installed in the node’s image
+(see <a class="reference internal" href="#booting-with-grub">Booting with GRUB</a>).</p>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">ipxe</span></code>, both DHCP backends hand UEFI HTTP boot clients an iPXE binary
+served by warewulfd at <code class="docutils literal notranslate"><span class="pre">http://&lt;server&gt;:&lt;port&gt;/efiboot/&lt;path&gt;</span></code>, chosen by
+the client’s architecture. Warewulf serves the configured iPXE EFI binaries
+over HTTP at <code class="docutils literal notranslate"><span class="pre">/efiboot/&lt;path&gt;</span></code>, where <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> is the <code class="docutils literal notranslate"><span class="pre">tftp.ipxe</span></code> value
+(e.g. <code class="docutils literal notranslate"><span class="pre">/efiboot/arm64-efi/snponly.efi</span></code>), from the iPXE source directory and
+without node identification or asset key. Each binary must be a regular file
+under <code class="docutils literal notranslate"><span class="pre">paths.ipxesource</span></code>, or a symlink that resolves within it. Only x86-64
+(architecture type 16) and arm64 (architecture type 19) HTTP boot clients
+receive an iPXE URL; HTTP boot clients of other architectures get no boot
+file. The chainloaded iPXE then fetches its per-node configuration script from
+the same server’s <code class="docutils literal notranslate"><span class="pre">/ipxe/</span></code> route, which continues the regular iPXE boot
+method.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
 <p>HTTP boot has the following limitations in the current implementation.</p>
 <ul class="simple">
 <li><p>The HTTP boot URI is built from the server’s IPv4 address, so HTTP boot
 requires an IPv4 address on the provisioning interface and is not usable on
 an IPv6-only Warewulf server.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">/efiboot/</span></code> route identifies the requesting node from the <code class="docutils literal notranslate"><span class="pre">wwid</span></code>
-query parameter or, when that is absent, from a lookup of the client’s
-address in the IPv4 ARP cache. See <a class="reference internal" href="routes.html#server-routes"><span class="std std-ref">Server Routes</span></a> for details.</p></li>
+<li><p>With <code class="docutils literal notranslate"><span class="pre">grub</span></code>, the <code class="docutils literal notranslate"><span class="pre">/efiboot/</span></code> route identifies the requesting node from
+the <code class="docutils literal notranslate"><span class="pre">wwid</span></code> query parameter or, when that is absent, from a lookup of the
+client’s address in the IPv4 ARP cache. See <a class="reference internal" href="routes.html#server-routes"><span class="std std-ref">Server Routes</span></a> for
+details. With <code class="docutils literal notranslate"><span class="pre">ipxe</span></code>, the iPXE binary is served without node
+identification, and the chainloaded iPXE identifies the node by its MAC
+address in the <code class="docutils literal notranslate"><span class="pre">/ipxe/</span></code> URL.</p></li>
 </ul>
 </div>
 </section>
