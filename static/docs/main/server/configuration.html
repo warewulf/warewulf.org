@@ -416,8 +416,15 @@ building overlays for new nodes.</p>
 the Warewulf server during configuration. (Host overlays are used to
 configure external services on the server. See <a class="reference internal" href="../overlays/overlays.html#host-overlays"><span class="std std-ref">Host Overlays</span></a>.)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">warewulf:grubboot</span></code>: Controls whether iPXE (default) or GRUB is used as the
-bootloader for PXE boot. UEFI HTTP boot always uses shim and GRUB, whatever
-this setting. (See <a class="reference internal" href="bootloaders.html#http-boot"><span class="std std-ref">HTTP boot</span></a>.)</p></li>
+bootloader for PXE boot. UEFI HTTP boot ignores this setting and follows
+<code class="docutils literal notranslate"><span class="pre">warewulf:http</span> <span class="pre">boot</span></code> instead. (See <a class="reference internal" href="bootloaders.html#http-boot"><span class="std std-ref">HTTP boot</span></a>.)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">warewulf:http</span> <span class="pre">boot</span></code>: Chooses what UEFI HTTP boot clients start: the
+shim/GRUB chain (<code class="docutils literal notranslate"><span class="pre">grub</span></code>, the default) or an iPXE binary served over HTTP
+(<code class="docutils literal notranslate"><span class="pre">ipxe</span></code>). It only affects clients that boot via UEFI HTTP boot; clients
+that boot via TFTP follow <code class="docutils literal notranslate"><span class="pre">warewulf:grubboot</span></code>. With <code class="docutils literal notranslate"><span class="pre">ipxe</span></code>, only x86-64
+(architecture type 16) and arm64 (architecture type 19) HTTP boot clients
+receive an iPXE URL; HTTP boot clients of other architectures get no boot
+file.</p></li>
 </ul>
 </section>
 <section id="dhcp">
