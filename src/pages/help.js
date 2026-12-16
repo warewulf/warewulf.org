@@ -74,6 +74,24 @@ const HelpPage = () => (
             View GitHub Repo
           </Link>
         </div>
+        <div className="flex flex-col justify-between p-5 border rounded shadow-sm">
+          <div>
+            <div className="flex items-center justify-center w-16 h-16 mb-4 rounded-full bg-green-50">
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-green-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+            </div>
+            <h6 className="mb-2 font-semibold leading-5">Report a Security Issue</h6>
+            <p className="mb-3 text-sm text-gray-900">
+              Found a security vulnerability? Please report it privately, not in a public issue. Our security policy explains how.
+            </p>
+          </div>
+          <Link
+            to="https://github.com/warewulf/warewulf/blob/main/SECURITY.md"
+            aria-label="Security Policy"
+            className="inline-flex items-center font-semibold transition-colors duration-200 text-green-900 hover:text-green-700"
+          >
+            View Security Policy
+          </Link>
+        </div>
       </div>
     </div>
     <div className="px-4 bg-gray-100 py-10">
