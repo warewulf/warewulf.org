@@ -673,6 +673,10 @@ resource. It also creates entries for file systems defined by Ignition.</p>
 <li><p>ssh.authorized_keys</p></li>
 <li><p>ssh.host_keys</p></li>
 </ul>
+<p><strong>ssh.host_keys</strong> provisions only the host keys that exist in
+<code class="docutils literal notranslate"><span class="pre">/etc/warewulf/keys</span></code>. <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">configure</span> <span class="pre">ssh</span></code> generates them for the types
+listed under <code class="docutils literal notranslate"><span class="pre">ssh:</span> <span class="pre">key</span> <span class="pre">types</span></code> in <code class="docutils literal notranslate"><span class="pre">warewulf.conf</span></code>. A key type with no key
+file is skipped instead of being written as an empty file.</p>
 </section>
 <section id="syncuser">
 <span id="id2"></span><h2>syncuser<a class="headerlink" href="#syncuser" title="Link to this heading"></a></h2>
