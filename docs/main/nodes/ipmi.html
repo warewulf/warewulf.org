@@ -252,6 +252,25 @@ desired IPMI configuration to the node’s BMC during boot.</p>
   <span class="o">--</span><span class="n">ipmiaddr</span><span class="o">=</span><span class="mf">192.168.2.1</span>
 </pre></div>
 </div>
+<p>During boot, <code class="docutils literal notranslate"><span class="pre">wwinit</span></code> uses LAN channel 1 and named user slot 2 by default.
+To select a different channel or slot, set the <code class="docutils literal notranslate"><span class="pre">channel</span></code> and <code class="docutils literal notranslate"><span class="pre">user-slot</span></code>
+IPMI tags. A node can inherit either tag from a profile and override the
+other. This example selects channel 3 for nodes in the <code class="docutils literal notranslate"><span class="pre">compute</span></code> profile
+and slot 4 for node <code class="docutils literal notranslate"><span class="pre">n1</span></code>.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>wwctl<span class="w"> </span>profile<span class="w"> </span><span class="nb">set</span><span class="w"> </span>compute<span class="w"> </span>--ipmitagadd<span class="w"> </span><span class="nv">channel</span><span class="o">=</span><span class="m">3</span>
+wwctl<span class="w"> </span>node<span class="w"> </span><span class="nb">set</span><span class="w"> </span>n1<span class="w"> </span>--ipmitagadd<span class="w"> </span>user-slot<span class="o">=</span><span class="m">4</span>
+</pre></div>
+</div>
+<p>Use decimal digits without leading zeros. The allowed ranges are 1–11 for
+<code class="docutils literal notranslate"><span class="pre">channel</span></code> and 2–63 for <code class="docutils literal notranslate"><span class="pre">user-slot</span></code>. An invalid tag prevents the <code class="docutils literal notranslate"><span class="pre">wwinit</span></code>
+IPMI hook from rendering. Remove a node’s override with
+<code class="docutils literal notranslate"><span class="pre">--ipmitagdel</span> <span class="pre">user-slot</span></code> to use the inherited value or the default.</p>
+<p>Check the channel medium with <code class="docutils literal notranslate"><span class="pre">ipmitool</span> <span class="pre">channel</span> <span class="pre">info</span> <span class="pre">3</span></code> and the existing
+accounts with <code class="docutils literal notranslate"><span class="pre">ipmitool</span> <span class="pre">user</span> <span class="pre">list</span> <span class="pre">3</span></code> on the node before enabling
+<code class="docutils literal notranslate"><span class="pre">--ipmiwrite</span></code>. LAN and Serial over LAN settings apply to the selected
+channel. The selected slot identifies the account whose name, password and
+access Warewulf manages. Before writing, the hook checks that it can read
+the channel’s LAN configuration and find the specified slot in its user list.</p>
 <p>Additionally, a <code class="docutils literal notranslate"><span class="pre">vlan</span></code> ipmi tag can be used to set the IPMI VLAN ID.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">wwctl</span> <span class="n">profile</span> <span class="nb">set</span> <span class="n">default</span> \
   <span class="o">--</span><span class="n">ipmitagadd</span> <span class="n">vlan</span><span class="o">=</span><span class="mi">42</span>
