@@ -302,13 +302,16 @@ wwctl<span class="w"> </span>overlay<span class="w"> </span>edit<span class="w">
 <p>For the <code class="docutils literal notranslate"><span class="pre">dhcp</span></code> template you should add following lines</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>{{/* multiple networks */}}
 {{- range $node := $.AllNodes}}
-{{- if eq $node.Id.Get &quot;deliverynet&quot; }}
+{{- if eq $node.Id &quot;deliverynet&quot; }}
 {{- range $netname, $netdev := $node.NetDevs}}
 # network {{ $netname }}
-subnet {{$netdev.Tags.network.Get}} netmask {{$netdev.Netmask.Get}} {
+subnet {{ index $netdev.Tags &quot;network&quot; }} netmask {{ $netdev.Netmask }} {
     max-lease-time 120;
-    range {{$netdev.Tags.dynstart.Get}} {{$netdev.Tags.dynend.Get}};
-    next-server {{$netdev.Ipaddr.Get}};
+    range {{ index $netdev.Tags &quot;dynstart&quot; }} {{ index $netdev.Tags &quot;dynend&quot; }};
+    next-server {{ $netdev.Ipaddr }};
+{{- if $netdev.Gateway }}
+    option routers {{ $netdev.Gateway }};
+{{- end }}
 }
 {{- end }}
 {{- end }}
@@ -318,17 +321,27 @@ subnet {{$netdev.Tags.network.Get}} netmask {{$netdev.Netmask.Get}} {
 <p>and for the <code class="docutils literal notranslate"><span class="pre">dnsmasq</span></code> the following lines should be added</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>{{/* multiple networks */}}
 {{- range $node := $.AllNodes}}
-{{- if eq $node.Id.Get &quot;deliverynet&quot; }}
+{{- if eq $node.Id &quot;deliverynet&quot; }}
 {{- range $netname, $netdev := $node.NetDevs}}
 # network {{ $netname }}
-dhcp-range={{$netdev.Tags.dynstart.Get}},{{$netdev.Tags.dynend.Get}},{{$netdev.Netmask.Get}},6h
+dhcp-range={{ index $netdev.Tags &quot;dynstart&quot; }},{{ index $netdev.Tags &quot;dynend&quot; }},{{ $netdev.Netmask }},6h
 {{- end }}
 {{- end }}
 {{- end }}
 </pre></div>
 </div>
-<p>Note that the <code class="docutils literal notranslate"><span class="pre">{{-</span> <span class="pre">if</span> <span class="pre">eq</span> <span class="pre">$node.Id.Get</span> <span class="pre">&quot;deliverynet&quot;</span> <span class="pre">}}</span></code> is used to identify
+<p>Note that the <code class="docutils literal notranslate"><span class="pre">{{-</span> <span class="pre">if</span> <span class="pre">eq</span> <span class="pre">$node.Id</span> <span class="pre">&quot;deliverynet&quot;</span> <span class="pre">}}</span></code> is used to identify
 the dummy host which carries the network information.</p>
+<p>If the nodes in a delivery network need a default router (for example, because
+the subnet is not directly attached to the Warewulf server), set a gateway on
+the corresponding network of the dummy node. The <code class="docutils literal notranslate"><span class="pre">dhcp</span></code> template above then
+adds an <code class="docutils literal notranslate"><span class="pre">option</span> <span class="pre">routers</span></code> line to that subnet.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>wwctl<span class="w"> </span>node<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--netname<span class="w"> </span>deliver1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--gateway<span class="w"> </span><span class="m">10</span>.0.20.1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>deliverynet
+</pre></div>
+</div>
 </section>
 </section>
 
