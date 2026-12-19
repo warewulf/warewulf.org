@@ -613,6 +613,9 @@ configured network interfaces, typically based on a known MAC address.</p>
 <li><p>systemd.netname</p></li>
 <li><p>udev.netname</p></li>
 </ul>
+<p>Neither overlay names a network device of type <code class="docutils literal notranslate"><span class="pre">bond</span></code>: a bond usually takes
+its MAC address from one of its member interfaces, so a rule for the bond would
+also match that interface.</p>
 <p id="dns">Several of the network configuration overlays support netdev tags to further
 customize the interface:</p>
 <ul class="simple">
