@@ -326,20 +326,25 @@ comparing versions; <code class="docutils literal notranslate"><span class="pre"
 (<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">config</span></code>).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">userdocs/reference/</span></code> and <code class="docutils literal notranslate"><span class="pre">docs/man/man1/</span></code> come from <code class="docutils literal notranslate"><span class="pre">wwctl</span></code> itself
 (<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">docs</span></code>).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">LICENSE_DEPENDENCIES.md</span></code> comes from
-<code class="docutils literal notranslate"><span class="pre">scripts/update-license-dependencies.sh</span></code>; CI checks that it is current.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LICENSE_DEPENDENCIES.md</span></code> and <code class="docutils literal notranslate"><span class="pre">third-party/</span></code> (each dependency’s license
+and notice files) come from <code class="docutils literal notranslate"><span class="pre">scripts/licenses.sh</span></code> (<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">licenses</span></code>).
+<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">dist</span></code> generates them into the source tarball; they are not kept in
+git. Licenses that go-licenses cannot identify are recorded in
+<code class="docutils literal notranslate"><span class="pre">scripts/license-overrides.csv</span></code>, with their texts in
+<code class="docutils literal notranslate"><span class="pre">scripts/license-texts/</span></code>.</p></li>
 </ul>
 <p><code class="docutils literal notranslate"><span class="pre">make</span></code> targets that need the generated files create them. Run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">config</span></code>
 first if you call <code class="docutils literal notranslate"><span class="pre">go</span></code> directly.</p>
 </section>
 <section id="checks">
 <h2>Checks<a class="headerlink" href="#checks" title="Link to this heading"></a></h2>
-<p>CI (<code class="docutils literal notranslate"><span class="pre">.github/workflows/testsuite.yml</span></code>) runs the same targets you can run
-locally:</p>
+<p>CI (<code class="docutils literal notranslate"><span class="pre">.github/workflows/testsuite.yml</span></code> and <code class="docutils literal notranslate"><span class="pre">licenses.yml</span></code>) runs the same
+targets you can run locally:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>fmt
 make<span class="w"> </span>lint<span class="w"> </span>vet<span class="w"> </span>staticcheck<span class="w"> </span>deadcode<span class="w"> </span>shellcheck
 make<span class="w"> </span><span class="nb">test</span>
 make<span class="w"> </span>test-tpmsim
+make<span class="w"> </span>licensecheck
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">test-tpmsim</span></code> runs the TPM attestation tests against a software TPM, so it
