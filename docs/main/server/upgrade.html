@@ -68,8 +68,10 @@
 <li class="toctree-l1"><a class="reference internal" href="security.html">Security</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bootloaders.html">Bootloaders</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Upgrading Warewulf</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#two-stage-boot-images">Two-stage boot images</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#per-service-host-overlays">Per-service host overlays</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#hardware-addresses">Hardware addresses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#tls-on-by-default">TLS on by default</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">REST API</a></li>
@@ -248,6 +250,15 @@ manually.</p>
 <p>Both upgrade commands support specifying <code class="docutils literal notranslate"><span class="pre">--output-path=-</span></code> to print the
 upgraded configuration file to standard out for inspection before replacing the
 configuration files.</p>
+<section id="two-stage-boot-images">
+<h2>Two-stage boot images<a class="headerlink" href="#two-stage-boot-images" title="Link to this heading"></a></h2>
+<p>Images that use two-stage boot carry Warewulf’s dracut module, from the
+<code class="docutils literal notranslate"><span class="pre">warewulf-dracut</span></code> package, in their initramfs. Keep that package at the same
+version as the Warewulf server: after upgrading the server, install the matching
+<code class="docutils literal notranslate"><span class="pre">warewulf-dracut</span></code> in each such image and rebuild its initramfs, as described
+in <a class="reference internal" href="bootloaders.html#booting-with-dracut"><span class="std std-ref">Two-stage boot: dracut</span></a>. Rebuilding overlays does not update the
+initramfs.</p>
+</section>
 <section id="per-service-host-overlays">
 <h2>Per-service host overlays<a class="headerlink" href="#per-service-host-overlays" title="Link to this heading"></a></h2>
 <p>Warewulf no longer applies a single <code class="docutils literal notranslate"><span class="pre">host</span></code> overlay implicitly. Each service
@@ -297,6 +308,33 @@ node or the profile that the log names:</p>
 <span class="gp"># </span>wwctl<span class="w"> </span>profile<span class="w"> </span><span class="nb">set</span><span class="w"> </span>&lt;profile&gt;<span class="w"> </span>--netname<span class="o">=</span>&lt;netdev&gt;<span class="w"> </span>--hwaddr<span class="o">=</span>&lt;address&gt;
 </pre></div>
 </div>
+</section>
+<section id="tls-on-by-default">
+<h2>TLS on by default<a class="headerlink" href="#tls-on-by-default" title="Link to this heading"></a></h2>
+<p>From Warewulf v4.8.0, <code class="docutils literal notranslate"><span class="pre">warewulf:tls</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code>. Package upgrades do
+not replace an existing <code class="docutils literal notranslate"><span class="pre">warewulf.conf</span></code>, so a site that never set <code class="docutils literal notranslate"><span class="pre">tls</span></code>
+changes from plain HTTP to TLS on upgrade:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">warewulfd</span></code> creates a key and self-signed certificate in
+<code class="docutils literal notranslate"><span class="pre">/etc/warewulf/tls/</span></code> when it starts, if none exist, and serves HTTPS on
+<code class="docutils literal notranslate"><span class="pre">warewulf:tls</span> <span class="pre">port</span></code> (default <code class="docutils literal notranslate"><span class="pre">9874</span></code>). Make sure the firewall permits that
+port; the <code class="docutils literal notranslate"><span class="pre">warewulf</span></code> <code class="docutils literal notranslate"><span class="pre">firewalld</span></code> service opens it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">warewulfd</span></code> refuses the runtime overlay over plain HTTP. Running nodes learn
+about TLS, and receive the certificate, from the system overlay, so they stop
+receiving runtime overlay updates until their overlays are rebuilt and they
+are rebooted:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>wwctl<span class="w"> </span>overlay<span class="w"> </span>build
+<span class="gp"># </span>wwctl<span class="w"> </span>power<span class="w"> </span>cycle<span class="w"> </span>&lt;nodes&gt;
+</pre></div>
+</div>
+<p>Until a node is rebooted, it keeps running with TLS disabled, and no longer
+receives runtime overlay updates from <code class="docutils literal notranslate"><span class="pre">warewulfd</span></code>. Reboot nodes promptly to
+enable TLS on them.</p>
+</li>
+</ul>
+<p>To keep the previous behaviour, set <code class="docutils literal notranslate"><span class="pre">tls:</span> <span class="pre">false</span></code> under <code class="docutils literal notranslate"><span class="pre">warewulf:</span></code>. Nodes
+then cannot verify the server, and <code class="docutils literal notranslate"><span class="pre">warewulfd</span></code>, <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">configure</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">check</span></code> warn. See <a class="reference internal" href="security.html"><span class="doc">Security</span></a>.</p>
 </section>
 </section>
 
