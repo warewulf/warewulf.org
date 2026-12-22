@@ -1,0 +1,445 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>v4.7.3 Release Notes &mdash; Warewulf User Guide main documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a8da1a53"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="v4.7.2 Release Notes" href="v4.7.2.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Warewulf User Guide
+              <img src="../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/provisioning.html">The Provisioning Process</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/network.html">Network Planning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/el-quickstart.html">Enterprise Linux Quickstart (Rocky Linux, CentOS, and RHEL)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/suse-quickstart.html">SUSE Quickstart (openSUSE Leap and SLES)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/debian-quickstart.html">Debian Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/quick-reference.html">Quick Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started/feature-status.html">Feature Status</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Server</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../server/installation.html">Server Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/wwctl.html">Controlling Warewulf (wwctl)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/configuration.html">Server Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/routes.html">Server Routes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/networking.html">Networking</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/dnsmasq.html">Using dnsmasq</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/bootloaders.html">Bootloaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/upgrade.html">Upgrading Warewulf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../server/api.html">REST API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Nodes and Profiles</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../nodes/nodes.html">Cluster Nodes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../nodes/profiles.html">Node Profiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../nodes/network.html">Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../nodes/ipmi.html">IPMI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../nodes/disks.html">Disks</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Images</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../images/images.html">OS Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../images/kernel.html">Image Kernels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../images/syncuser.html">Syncuser</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../images/selinux.html">SELinux</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Overlays</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overlays/overlays.html">Overlays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overlays/templates.html">Templating</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Troubleshooting</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting/known-issues.html">Known issues</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Contributing</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/development-environment.html">Development Environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/documentation.html">Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/debugging.html">Debugging</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Command Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl.html">wwctl</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_clean.html">wwctl clean</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_configure.html">wwctl configure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_configure_dhcp.html">wwctl configure dhcp</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_configure_hostfile.html">wwctl configure hostfile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_configure_nfs.html">wwctl configure nfs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_configure_ssh.html">wwctl configure ssh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_configure_tftp.html">wwctl configure tftp</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_configure_tls.html">wwctl configure tls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_configure_warewulfd.html">wwctl configure warewulfd</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image.html">wwctl image</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image_build.html">wwctl image build</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image_copy.html">wwctl image copy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image_delete.html">wwctl image delete</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image_exec.html">wwctl image exec</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image_import.html">wwctl image import</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image_kernels.html">wwctl image kernels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image_list.html">wwctl image list</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image_rename.html">wwctl image rename</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image_shell.html">wwctl image shell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image_show.html">wwctl image show</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_image_syncuser.html">wwctl image syncuser</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node.html">wwctl node</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_add.html">wwctl node add</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_console.html">wwctl node console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_delete.html">wwctl node delete</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_edit.html">wwctl node edit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_export.html">wwctl node export</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_import.html">wwctl node import</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_list.html">wwctl node list</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_sensors.html">wwctl node sensors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_set.html">wwctl node set</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_status.html">wwctl node status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_node_unset.html">wwctl node unset</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay.html">wwctl overlay</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_build.html">wwctl overlay build</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_chmod.html">wwctl overlay chmod</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_chown.html">wwctl overlay chown</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_create.html">wwctl overlay create</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_delete.html">wwctl overlay delete</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_edit.html">wwctl overlay edit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_import.html">wwctl overlay import</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_info.html">wwctl overlay info</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_list.html">wwctl overlay list</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_mkdir.html">wwctl overlay mkdir</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_overlay_show.html">wwctl overlay show</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_power.html">wwctl power</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_power_cycle.html">wwctl power cycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_power_off.html">wwctl power off</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_power_on.html">wwctl power on</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_power_reset.html">wwctl power reset</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_power_soft.html">wwctl power soft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_power_status.html">wwctl power status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_profile.html">wwctl profile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_profile_add.html">wwctl profile add</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_profile_delete.html">wwctl profile delete</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_profile_edit.html">wwctl profile edit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_profile_list.html">wwctl profile list</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_profile_set.html">wwctl profile set</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_profile_unset.html">wwctl profile unset</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_server.html">wwctl server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_ssh.html">wwctl ssh</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_upgrade.html">wwctl upgrade</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_upgrade_config.html">wwctl upgrade config</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_upgrade_nodes.html">wwctl upgrade nodes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/wwctl_version.html">wwctl version</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Configuration Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/man5/nodes.conf.html">nodes.conf(5)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/man5/warewulf.conf.html">warewulf.conf(5)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Release Notes</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="v4.6.0.html">v4.6.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v4.6.1.html">v4.6.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v4.6.2.html">v4.6.2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v4.6.3.html">v4.6.3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v4.6.4.html">v4.6.4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v4.6.5.html">v4.6.5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v4.7.0.html">v4.7.0</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v4.7.1.html">v4.7.1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="v4.7.2.html">v4.7.2</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">v4.7.3</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#partitions-that-set-start-mib">Partitions that set <code class="docutils literal notranslate"><span class="pre">start_mib</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#security">Security</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#hardware-addresses-in-non-canonical-form">Hardware addresses in non-canonical form</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#concurrent-node-discovery">Concurrent node discovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#earlier-advisory">Earlier advisory</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#file-systems-mounted-for-image-extraction">File systems mounted for image extraction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#hardening">Hardening</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#network-boot">Network boot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#other-fixes">Other fixes</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Warewulf User Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">v4.7.3 Release Notes</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/warewulf/warewulf/blob/main/userdocs/release/v4.7.3.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="v4-7-3-release-notes">
+<h1>v4.7.3 Release Notes<a class="headerlink" href="#v4-7-3-release-notes" title="Link to this heading"></a></h1>
+<p>v4.7.3 is a bug-fix release in the v4.7.x series.</p>
+<p>Significant changes are described below. Additional changes are listed in the
+<a class="reference external" href="https://github.com/warewulf/warewulf/blob/main/CHANGELOG.md">CHANGELOG</a>.</p>
+<section id="partitions-that-set-start-mib">
+<h2>Partitions that set <code class="docutils literal notranslate"><span class="pre">start_mib</span></code><a class="headerlink" href="#partitions-that-set-start-mib" title="Link to this heading"></a></h2>
+<p><strong>Check for partitions that set</strong> <code class="docutils literal notranslate"><span class="pre">start_mib</span></code> <strong>before upgrading.</strong></p>
+<p>Warewulf v4.7.2 and earlier ignored a partition’s <code class="docutils literal notranslate"><span class="pre">start_mib</span></code> when building
+the Ignition disk configuration, and erroneously used its <code class="docutils literal notranslate"><span class="pre">size_mib</span></code> as the
+partition start instead. v4.7.3 fixes this to use <code class="docutils literal notranslate"><span class="pre">start_mib</span></code>. #2022</p>
+<p>Only partitions that set <code class="docutils literal notranslate"><span class="pre">start_mib</span></code>, directly or through a profile, on nodes
+that use the <code class="docutils literal notranslate"><span class="pre">ignition</span></code> overlay are affected. The <code class="docutils literal notranslate"><span class="pre">sfdisk</span></code> overlay was not
+affected. <strong>It is important to review your partition configurations before
+upgrading:</strong></p>
+<ul class="simple">
+<li><p><strong>If both</strong> <code class="docutils literal notranslate"><span class="pre">start_mib</span></code> <strong>and</strong> <code class="docutils literal notranslate"><span class="pre">size_mib</span></code> <strong>are set, and to different
+values:</strong> partitions created by earlier versions start at <code class="docutils literal notranslate"><span class="pre">size_mib</span></code>. On the
+first boot after upgrading, if the partition sets <code class="docutils literal notranslate"><span class="pre">wipe_partition_entry:</span>
+<span class="pre">true</span></code> or its disk sets <code class="docutils literal notranslate"><span class="pre">wipe_table:</span> <span class="pre">true</span></code>, Ignition recreates the partition
+at <code class="docutils literal notranslate"><span class="pre">start_mib</span></code>, and its data is lost. Otherwise Ignition reports that the
+existing partition does not match and stops, and the node boots without its
+Ignition-managed partitions. This includes partitions that set <code class="docutils literal notranslate"><span class="pre">start_mib:</span>
+<span class="pre">0</span></code>. (File systems with <code class="docutils literal notranslate"><span class="pre">wipe_filesystem:</span> <span class="pre">true</span></code> are already recreated on
+every boot.)</p></li>
+<li><p><strong>If</strong> <code class="docutils literal notranslate"><span class="pre">start_mib</span></code> <strong>is set but not</strong> <code class="docutils literal notranslate"><span class="pre">size_mib</span></code>: earlier versions
+rendered no Ignition disk configuration for these nodes. They now receive the
+configured disk configuration correctly.</p></li>
+</ul>
+<p>Before rebuilding overlays and rebooting nodes, check your configuration:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>wwctl<span class="w"> </span>upgrade<span class="w"> </span>nodes<span class="w"> </span>--add-defaults<span class="o">=</span><span class="nb">false</span><span class="w"> </span>--replace-overlays<span class="o">=</span><span class="nb">false</span><span class="w"> </span>--output-path<span class="o">=</span>-
+</pre></div>
+</div>
+<p>This warns about each node and profile partition that sets <code class="docutils literal notranslate"><span class="pre">start_mib</span></code> and
+<code class="docutils literal notranslate"><span class="pre">size_mib</span></code> to different values, naming any <code class="docutils literal notranslate"><span class="pre">wipe_table</span></code>,
+<code class="docutils literal notranslate"><span class="pre">wipe_partition_entry</span></code>, or <code class="docutils literal notranslate"><span class="pre">wipe_filesystem</span></code> setting that could recreate it.
+Alternatively, search <code class="docutils literal notranslate"><span class="pre">nodes.conf</span></code> for <code class="docutils literal notranslate"><span class="pre">start_mib</span></code>. For each affected
+partition, either set <code class="docutils literal notranslate"><span class="pre">start_mib</span></code> to the partition’s current offset (its
+<code class="docutils literal notranslate"><span class="pre">size_mib</span></code> value), or remove the wipe settings until the node has booted on
+v4.7.3.</p>
+</section>
+<section id="security">
+<h2>Security<a class="headerlink" href="#security" title="Link to this heading"></a></h2>
+<p>v4.7.3 fixes two security vulnerabilities. These release notes also describe an
+advisory published between v4.7.2 and v4.7.3 that was already fixed in v4.7.2.</p>
+<section id="hardware-addresses-in-non-canonical-form">
+<h3>Hardware addresses in non-canonical form<a class="headerlink" href="#hardware-addresses-in-non-canonical-form" title="Link to this heading"></a></h3>
+<p><a class="reference external" href="https://github.com/warewulf/warewulf/security/advisories/GHSA-4ffv-4hfj-8f87">GHSA-4ffv-4hfj-8f87</a> (medium). <code class="docutils literal notranslate"><span class="pre">warewulfd</span></code> stored a node’s hardware address
+exactly as written, in any notation that Go’s <code class="docutils literal notranslate"><span class="pre">net.ParseMAC</span></code> accepts, such as
+hyphenated, dotted (<code class="docutils literal notranslate"><span class="pre">0200.00ff.ee07</span></code>), or without separators. The <code class="docutils literal notranslate"><span class="pre">host</span></code>
+overlay rendered the stored string into <code class="docutils literal notranslate"><span class="pre">dhcpd.conf</span></code> and <code class="docutils literal notranslate"><span class="pre">ww4-hosts.conf</span></code>,
+which accept only the colon-separated form. While a discoverable node existed,
+a client that could reach <code class="docutils literal notranslate"><span class="pre">warewulfd</span></code> could have that node discovered under a
+non-canonical address without credentials. The next <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">configure</span> <span class="pre">dhcp</span></code>
+then wrote a configuration that the DHCP server refused to load, leaving DHCP
+down for the whole cluster. An administrator-stored address in another notation
+had the same effect.</p>
+<p>In v4.7.3, a network device’s <code class="docutils literal notranslate"><span class="pre">hwaddr</span></code> is a validated hardware address:</p>
+<ul class="simple">
+<li><p>Any notation that <code class="docutils literal notranslate"><span class="pre">net.ParseMAC</span></code> accepts is stored and rendered in
+lower-case, colon-separated form, wherever it is used (DHCP, <code class="docutils literal notranslate"><span class="pre">dnsmasq</span></code>,
+<code class="docutils literal notranslate"><span class="pre">udev</span></code>, and iPXE and GRUB templates).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">warewulfd</span></code> normalizes every hardware address it receives and answers a
+<code class="docutils literal notranslate"><span class="pre">wwid</span></code> that is not a hardware address with <code class="docutils literal notranslate"><span class="pre">400</span> <span class="pre">Bad</span> <span class="pre">Request</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">set</span></code> and the REST API reject a value that is not a hardware
+address.</p></li>
+<li><p>An invalid value in <code class="docutils literal notranslate"><span class="pre">nodes.conf</span></code>, or in YAML given to <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">edit</span></code>
+or <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">import</span></code>, is ignored and dropped the next time <code class="docutils literal notranslate"><span class="pre">nodes.conf</span></code>
+is saved.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">upgrade</span> <span class="pre">nodes</span></code> removes invalid values from an existing
+<code class="docutils literal notranslate"><span class="pre">nodes.conf</span></code>.</p></li>
+</ul>
+<p>Templates now always see the <code class="docutils literal notranslate"><span class="pre">.Hwaddr</span></code> string in this canonical form. <strong>Site
+templates and tools that compare hardware addresses case-sensitively, or expect
+another notation, may need updating.</strong></p>
+<p>Reported by WATARU KOKUBO.</p>
+</section>
+<section id="concurrent-node-discovery">
+<h3>Concurrent node discovery<a class="headerlink" href="#concurrent-node-discovery" title="Link to this heading"></a></h3>
+<p><a class="reference external" href="https://github.com/warewulf/warewulf/security/advisories/GHSA-mxgx-q2j2-cqc6">GHSA-mxgx-q2j2-cqc6</a> (high). When at least one node was discoverable, a short
+burst of concurrent, unauthenticated provisioning requests could make
+<code class="docutils literal notranslate"><span class="pre">warewulfd</span></code> overwrite <code class="docutils literal notranslate"><span class="pre">nodes.conf</span></code> with an empty document or exit with
+<code class="docutils literal notranslate"><span class="pre">fatal</span> <span class="pre">error:</span> <span class="pre">concurrent</span> <span class="pre">map</span> <span class="pre">read</span> <span class="pre">and</span> <span class="pre">map</span> <span class="pre">write</span></code>, and discoverable nodes with
+a specified asset key could be claimed by a request that did not provide it.</p>
+<p>In v4.7.3:</p>
+<ul class="simple">
+<li><p>Discovery claims a node under the node database’s write lock, after
+reloading <code class="docutils literal notranslate"><span class="pre">nodes.conf</span></code> and checking the address again, so concurrent
+requests can’t write back a stale copy.</p></li>
+<li><p>The in-memory node database is replaced only after a successful load.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nodes.conf</span></code> is written atomically (see <a class="reference internal" href="#hardening">Hardening</a>).</p></li>
+<li><p>A discoverable node with an asset key can be claimed only by a request that
+presents that key.</p></li>
+</ul>
+<p>Reported by WATARU KOKUBO.</p>
+</section>
+<section id="earlier-advisory">
+<h3>Earlier advisory<a class="headerlink" href="#earlier-advisory" title="Link to this heading"></a></h3>
+<p><a class="reference external" href="https://github.com/warewulf/warewulf/security/advisories/GHSA-p2xf-r6jw-65ph">GHSA-p2xf-r6jw-65ph</a>, published on 2026-12-16, describes a vulnerability
+that was fixed in v4.7.2 (#2295). In v4.7.1 and earlier, <code class="docutils literal notranslate"><span class="pre">warewulfd</span></code> stored
+the hardware address from an unauthenticated discovery request without
+validating it. With <code class="docutils literal notranslate"><span class="pre">dhcp.template:</span> <span class="pre">static</span></code>, <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">configure</span> <span class="pre">dhcp</span></code> then
+wrote that value into <code class="docutils literal notranslate"><span class="pre">dhcpd.conf</span></code>, where it could add a statement that
+<code class="docutils literal notranslate"><span class="pre">dhcpd</span></code> runs as root. <strong>Sites still running v4.7.1 or earlier should
+upgrade.</strong></p>
+<p>Reported by WATARU KOKUBO.</p>
+</section>
+</section>
+<section id="file-systems-mounted-for-image-extraction">
+<h2>File systems mounted for image extraction<a class="headerlink" href="#file-systems-mounted-for-image-extraction" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">wwinit</span></code> dracut module mounts additional file systems for image
+extraction during two-stage boot. It now unmounts them before
+<code class="docutils literal notranslate"><span class="pre">switch_root</span></code>, and their systemd mount units mount them again after boot.
+Previously the block device stayed busy, so <code class="docutils literal notranslate"><span class="pre">mkfs</span></code> and <code class="docutils literal notranslate"><span class="pre">wipefs</span></code> failed, and
+the file systems’ <code class="docutils literal notranslate"><span class="pre">mount_options</span></code> were ignored. #2333 #2423</p>
+<p><strong>Images must install the updated</strong> <code class="docutils literal notranslate"><span class="pre">warewulf-dracut</span></code> <strong>package and rebuild
+their initramfs</strong> for the fix to take effect. After boot, the file systems are
+mounted by the <code class="docutils literal notranslate"><span class="pre">ignition</span></code> or <code class="docutils literal notranslate"><span class="pre">fstab</span></code> overlay, both of which are in the
+default profile.</p>
+</section>
+<section id="hardening">
+<h2>Hardening<a class="headerlink" href="#hardening" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">/files/</span></code> follows only relative symbolic links that stay inside the files
+directory. An absolute symbolic link is no longer followed, even when it
+points inside the files directory, and a link that leads outside it returns
+<code class="docutils literal notranslate"><span class="pre">404</span> <span class="pre">Not</span> <span class="pre">Found</span></code>, both for raw files and with <code class="docutils literal notranslate"><span class="pre">?render</span></code>. <strong>Replace
+absolute links with relative ones.</strong> #2416</p></li>
+<li><p>Overlay and node image builds write each image to a temporary file and
+rename it into place, so <code class="docutils literal notranslate"><span class="pre">warewulfd</span></code> never serves a partially built image.
+<code class="docutils literal notranslate"><span class="pre">warewulfd</span></code> builds one node’s overlays at a time, and serves the previous
+overlay if an autobuild fails. A rebuild briefly needs disk space for both
+the old and the new image, and compressing an image needs a <code class="docutils literal notranslate"><span class="pre">gzip</span></code> that
+supports <code class="docutils literal notranslate"><span class="pre">--keep</span></code> (1.6 or later). #2415</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nodes.conf</span></code> is written atomically, through a temporary file that replaces
+it on each update, so an interrupted write no longer leaves it truncated.
+Saving <code class="docutils literal notranslate"><span class="pre">nodes.conf</span></code> now needs write access to the directory that holds it,
+and a user other than root can save it only if they own it. A newly created
+<code class="docutils literal notranslate"><span class="pre">nodes.conf</span></code> is mode 0600. #2324</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wwclient</span></code> keeps the setuid and setgid bits of runtime overlay files.
+Overlays that carry these bits now keep them on nodes. #2420</p></li>
+</ul>
+</section>
+<section id="network-boot">
+<h2>Network boot<a class="headerlink" href="#network-boot" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>With <code class="docutils literal notranslate"><span class="pre">ipaddr6</span></code> set, the <code class="docutils literal notranslate"><span class="pre">host</span></code> overlay’s <code class="docutils literal notranslate"><span class="pre">ww4-listen.conf</span></code> names the
+interface that holds that address instead of <code class="docutils literal notranslate"><span class="pre">interface=*</span></code>, so <code class="docutils literal notranslate"><span class="pre">dnsmasq</span></code>
+no longer serves every interface. The interface is detected when <code class="docutils literal notranslate"><span class="pre">wwctl</span>
+<span class="pre">configure</span></code> runs, and it falls back to <code class="docutils literal notranslate"><span class="pre">interface=*</span></code> if no active interface
+holds the address. Run <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">configure</span></code> again if the interface changes.
+(Templates can now use these new <code class="docutils literal notranslate"><span class="pre">.Interface</span></code> and <code class="docutils literal notranslate"><span class="pre">.Interface6</span></code> values
+generally.) #2228</p></li>
+<li><p>Unless <code class="docutils literal notranslate"><span class="pre">grubboot</span></code> is set, <code class="docutils literal notranslate"><span class="pre">dnsmasq</span></code> gives legacy BIOS PXE clients the
+iPXE binary configured for <code class="docutils literal notranslate"><span class="pre">00:00</span></code> (<code class="docutils literal notranslate"><span class="pre">undionly.kpxe</span></code> by default). BIOS
+machines on the provisioning network that previously received no boot file
+now load iPXE. #1336</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">configure</span> <span class="pre">tftp</span></code> also installs GRUB as <code class="docutils literal notranslate"><span class="pre">grubaa64.efi</span></code>, and with
+<code class="docutils literal notranslate"><span class="pre">grubboot</span></code> set, aarch64 PXE clients receive <code class="docutils literal notranslate"><span class="pre">warewulf/shim.efi</span></code>. #2306</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">warewulf</span></code> firewalld service opens the default TLS port, 9874.
+<code class="docutils literal notranslate"><span class="pre">warewulfd</span></code> listens there only when <code class="docutils literal notranslate"><span class="pre">tls:</span> <span class="pre">true</span></code> is set. #2326</p></li>
+<li><p>Two-stage boot passes <code class="docutils literal notranslate"><span class="pre">root=wwinit</span></code> again when the node’s root is
+<code class="docutils literal notranslate"><span class="pre">initramfs</span></code> (the default), <code class="docutils literal notranslate"><span class="pre">tmpfs</span></code>, or unset, so images built with
+<code class="docutils literal notranslate"><span class="pre">warewulf-dracut</span></code> v4.6.1 or earlier boot again. #2099</p></li>
+<li><p>Two-stage boot finds the initramfs when its distribution tag contains a
+version-like suffix, such as Rocky Linux’s <code class="docutils literal notranslate"><span class="pre">el9_9.0.1</span></code>. #2357</p></li>
+</ul>
+</section>
+<section id="other-fixes">
+<h2>Other fixes<a class="headerlink" href="#other-fixes" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">udev.netname</span></code> and <code class="docutils literal notranslate"><span class="pre">systemd.netname</span></code> overlays no longer name a bond
+by its <code class="docutils literal notranslate"><span class="pre">hwaddr</span></code>, which could give the bond’s member the bond’s name. #2049</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">overlay</span> <span class="pre">edit</span></code> reports the file system error when it can’t save the
+edited file. #2411</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">wwinit</span></code> overlay renders unset IPMI address, netmask, and gateway
+fields as empty, so the boot script skips them. #1530</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">ssh.host_keys</span></code> overlay no longer writes empty host key files for key
+types that have not been generated. #1978</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">image</span> <span class="pre">syncuser</span></code> distinguishes UID and GID collisions in its warnings
+and errors. #1962</p></li>
+</ul>
+<p>See the <a class="reference external" href="https://github.com/warewulf/warewulf/blob/main/CHANGELOG.md">CHANGELOG</a> for the full list.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="v4.7.2.html" class="btn btn-neutral float-left" title="v4.7.2 Release Notes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
