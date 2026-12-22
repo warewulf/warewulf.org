@@ -33,7 +33,7 @@ Options
   -G, --gateway ip                   the node's IPv4 network device gateway
       --gateway6 ip                  the node's IPv6 network device gateway
   -h, --help                         help for add
-  -H, --hwaddr string                the device's HW address for given network
+  -H, --hwaddr MAC                   the device's HW address for given network
       --image string                 image name
   -i, --init string                  the init process to boot the image
   -I, --ipaddr ip                    IPv4 address in given network

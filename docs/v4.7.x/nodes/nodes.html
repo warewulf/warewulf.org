@@ -378,6 +378,13 @@ should provision.</p>
 <span class="w">  </span>--netmask<span class="o">=</span><span class="m">255</span>.255.255.0
 </pre></div>
 </div>
+<p>A hardware address (<code class="docutils literal notranslate"><span class="pre">--hwaddr</span></code>) must be a valid MAC address: Ethernet,
+EUI-64, or InfiniBand, in any notation that Go’s <code class="docutils literal notranslate"><span class="pre">net.ParseMAC</span></code> accepts, such
+as <code class="docutils literal notranslate"><span class="pre">00-00-00-00-00-01</span></code> or <code class="docutils literal notranslate"><span class="pre">0000.0000.0001</span></code>. Warewulf stores and renders it
+in lower-case, colon-separated form (<code class="docutils literal notranslate"><span class="pre">00:00:00:00:00:01</span></code>). Any other value is
+rejected by <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">set</span></code> and the REST API. An invalid value already in
+<code class="docutils literal notranslate"><span class="pre">nodes.conf</span></code>, or given in <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">edit</span></code> or <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">import</span></code>, is
+logged and ignored. <code class="docutils literal notranslate"><span class="pre">--hwaddr=UNDEF</span></code> removes it.</p>
 <p>Network interface configuration is covered in more detail <a class="reference internal" href="network.html#node-network"><span class="std std-ref">in its own
 section.</span></a></p>
 </section>
