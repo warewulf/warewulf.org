@@ -67,10 +67,7 @@
 <li class="toctree-l1"><a class="reference internal" href="dnsmasq.html">Using dnsmasq</a></li>
 <li class="toctree-l1"><a class="reference internal" href="security.html">Security</a></li>
 <li class="toctree-l1"><a class="reference internal" href="bootloaders.html">Bootloaders</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Upgrading Warewulf</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#hardware-addresses">Hardware addresses</a></li>
-</ul>
-</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Upgrading Warewulf</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api.html">REST API</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Nodes and Profiles</span></p>
@@ -234,27 +231,6 @@ manually.</p>
 <p>Both upgrade commands support specifying <code class="docutils literal notranslate"><span class="pre">--output-path=-</span></code> to print the
 upgraded configuration file to standard out for inspection before replacing the
 configuration files.</p>
-<section id="hardware-addresses">
-<h2>Hardware addresses<a class="headerlink" href="#hardware-addresses" title="Link to this heading"></a></h2>
-<p>Starting with Warewulf v4.7.3, every <code class="docutils literal notranslate"><span class="pre">hwaddr</span></code> in <code class="docutils literal notranslate"><span class="pre">nodes.conf</span></code> must be a
-valid MAC address. Valid addresses in any notation are read and rendered in
-lower-case, colon-separated form. When <code class="docutils literal notranslate"><span class="pre">wwctl</span></code> or <code class="docutils literal notranslate"><span class="pre">warewulfd</span></code> reads any
-other value, it logs a warning with its line number and treats the network
-device as having no hardware address; the value is dropped the next time
-<code class="docutils literal notranslate"><span class="pre">nodes.conf</span></code> is saved. <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">upgrade</span> <span class="pre">nodes</span></code> removes each invalid
-<code class="docutils literal notranslate"><span class="pre">hwaddr</span></code>, logging the node or profile, network device, and value it removed,
-and rewrites valid addresses in canonical form:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>wwctl<span class="w"> </span>upgrade<span class="w"> </span>nodes<span class="w"> </span>--add-defaults<span class="w"> </span>--replace-overlays<span class="w"> </span>--output-path<span class="o">=</span>-<span class="w"> </span><span class="p">|</span><span class="w"> </span>less
-<span class="gp"># </span>wwctl<span class="w"> </span>upgrade<span class="w"> </span>nodes<span class="w"> </span>--add-defaults<span class="w"> </span>--replace-overlays
-</pre></div>
-</div>
-<p>Afterwards, set the correct address for each affected network device, on the
-node or the profile that the log names:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>wwctl<span class="w"> </span>node<span class="w"> </span><span class="nb">set</span><span class="w"> </span>&lt;node&gt;<span class="w"> </span>--netname<span class="o">=</span>&lt;netdev&gt;<span class="w"> </span>--hwaddr<span class="o">=</span>&lt;address&gt;
-<span class="gp"># </span>wwctl<span class="w"> </span>profile<span class="w"> </span><span class="nb">set</span><span class="w"> </span>&lt;profile&gt;<span class="w"> </span>--netname<span class="o">=</span>&lt;netdev&gt;<span class="w"> </span>--hwaddr<span class="o">=</span>&lt;address&gt;
-</pre></div>
-</div>
-</section>
 </section>
 
 
