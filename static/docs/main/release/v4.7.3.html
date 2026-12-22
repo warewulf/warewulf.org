@@ -200,7 +200,12 @@
 <li class="toctree-l1"><a class="reference internal" href="v4.7.2.html">v4.7.2</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">v4.7.3</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#partitions-that-set-start-mib">Partitions that set <code class="docutils literal notranslate"><span class="pre">start_mib</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="#security">Security</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#security">Security</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#hardware-addresses-in-non-canonical-form">Hardware addresses in non-canonical form</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#concurrent-node-discovery">Concurrent node discovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#earlier-advisory">Earlier advisory</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#file-systems-mounted-for-image-extraction">File systems mounted for image extraction</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#hardening">Hardening</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#network-boot">Network boot</a></li>
@@ -276,6 +281,61 @@ v4.7.3.</p>
 </section>
 <section id="security">
 <h2>Security<a class="headerlink" href="#security" title="Link to this heading"></a></h2>
+<p>v4.7.3 fixes two security vulnerabilities. These release notes also describe an
+advisory published between v4.7.2 and v4.7.3 that was already fixed in v4.7.2.</p>
+<section id="hardware-addresses-in-non-canonical-form">
+<h3>Hardware addresses in non-canonical form<a class="headerlink" href="#hardware-addresses-in-non-canonical-form" title="Link to this heading"></a></h3>
+<p><a class="reference external" href="https://github.com/warewulf/warewulf/security/advisories/GHSA-4ffv-4hfj-8f87">GHSA-4ffv-4hfj-8f87</a> (medium). <code class="docutils literal notranslate"><span class="pre">warewulfd</span></code> stored a node’s hardware address
+exactly as written, in any notation that Go’s <code class="docutils literal notranslate"><span class="pre">net.ParseMAC</span></code> accepts, such as
+hyphenated, dotted (<code class="docutils literal notranslate"><span class="pre">0200.00ff.ee07</span></code>), or without separators. The <code class="docutils literal notranslate"><span class="pre">host</span></code>
+overlay rendered the stored string into <code class="docutils literal notranslate"><span class="pre">dhcpd.conf</span></code> and <code class="docutils literal notranslate"><span class="pre">ww4-hosts.conf</span></code>,
+which accept only the colon-separated form. While a discoverable node existed,
+a client that could reach <code class="docutils literal notranslate"><span class="pre">warewulfd</span></code> could have that node discovered under a
+non-canonical address without credentials. The next <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">configure</span> <span class="pre">dhcp</span></code>
+then wrote a configuration that the DHCP server refused to load, leaving DHCP
+down for the whole cluster. An administrator-stored address in another notation
+had the same effect.</p>
+<p>In v4.7.3, a network device’s <code class="docutils literal notranslate"><span class="pre">hwaddr</span></code> is a validated hardware address:</p>
+<ul class="simple">
+<li><p>Any notation that <code class="docutils literal notranslate"><span class="pre">net.ParseMAC</span></code> accepts is stored and rendered in
+lower-case, colon-separated form, wherever it is used (DHCP, <code class="docutils literal notranslate"><span class="pre">dnsmasq</span></code>,
+<code class="docutils literal notranslate"><span class="pre">udev</span></code>, and iPXE and GRUB templates).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">warewulfd</span></code> normalizes every hardware address it receives and answers a
+<code class="docutils literal notranslate"><span class="pre">wwid</span></code> that is not a hardware address with <code class="docutils literal notranslate"><span class="pre">400</span> <span class="pre">Bad</span> <span class="pre">Request</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">set</span></code> and the REST API reject a value that is not a hardware
+address.</p></li>
+<li><p>An invalid value in <code class="docutils literal notranslate"><span class="pre">nodes.conf</span></code>, or in YAML given to <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">edit</span></code>
+or <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">node</span> <span class="pre">import</span></code>, is ignored and dropped the next time <code class="docutils literal notranslate"><span class="pre">nodes.conf</span></code>
+is saved.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">upgrade</span> <span class="pre">nodes</span></code> removes invalid values from an existing
+<code class="docutils literal notranslate"><span class="pre">nodes.conf</span></code>.</p></li>
+</ul>
+<p>Templates now always see the <code class="docutils literal notranslate"><span class="pre">.Hwaddr</span></code> string in this canonical form. <strong>Site
+templates and tools that compare hardware addresses case-sensitively, or expect
+another notation, may need updating.</strong></p>
+<p>Reported by WATARU KOKUBO.</p>
+</section>
+<section id="concurrent-node-discovery">
+<h3>Concurrent node discovery<a class="headerlink" href="#concurrent-node-discovery" title="Link to this heading"></a></h3>
+<p><a class="reference external" href="https://github.com/warewulf/warewulf/security/advisories/GHSA-mxgx-q2j2-cqc6">GHSA-mxgx-q2j2-cqc6</a> (high). When at least one node was discoverable, a short
+burst of concurrent, unauthenticated provisioning requests could make
+<code class="docutils literal notranslate"><span class="pre">warewulfd</span></code> overwrite <code class="docutils literal notranslate"><span class="pre">nodes.conf</span></code> with an empty document or exit with
+<code class="docutils literal notranslate"><span class="pre">fatal</span> <span class="pre">error:</span> <span class="pre">concurrent</span> <span class="pre">map</span> <span class="pre">read</span> <span class="pre">and</span> <span class="pre">map</span> <span class="pre">write</span></code>, and discoverable nodes with
+a specified asset key could be claimed by a request that did not provide it.</p>
+<p>In v4.7.3:</p>
+<ul class="simple">
+<li><p>Discovery claims a node under the node database’s write lock, after
+reloading <code class="docutils literal notranslate"><span class="pre">nodes.conf</span></code> and checking the address again, so concurrent
+requests can’t write back a stale copy.</p></li>
+<li><p>The in-memory node database is replaced only after a successful load.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nodes.conf</span></code> is written atomically (see <a class="reference internal" href="#hardening">Hardening</a>).</p></li>
+<li><p>A discoverable node with an asset key can be claimed only by a request that
+presents that key.</p></li>
+</ul>
+<p>Reported by WATARU KOKUBO.</p>
+</section>
+<section id="earlier-advisory">
+<h3>Earlier advisory<a class="headerlink" href="#earlier-advisory" title="Link to this heading"></a></h3>
 <p><a class="reference external" href="https://github.com/warewulf/warewulf/security/advisories/GHSA-p2xf-r6jw-65ph">GHSA-p2xf-r6jw-65ph</a>, published on 2026-12-16, describes a vulnerability
 that was fixed in v4.7.2 (#2295). In v4.7.1 and earlier, <code class="docutils literal notranslate"><span class="pre">warewulfd</span></code> stored
 the hardware address from an unauthenticated discovery request without
@@ -284,6 +344,7 @@ wrote that value into <code class="docutils literal notranslate"><span class="pr
 <code class="docutils literal notranslate"><span class="pre">dhcpd</span></code> runs as root. <strong>Sites still running v4.7.1 or earlier should
 upgrade.</strong></p>
 <p>Reported by WATARU KOKUBO.</p>
+</section>
 </section>
 <section id="file-systems-mounted-for-image-extraction">
 <h2>File systems mounted for image extraction<a class="headerlink" href="#file-systems-mounted-for-image-extraction" title="Link to this heading"></a></h2>
