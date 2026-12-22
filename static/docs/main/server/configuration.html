@@ -259,6 +259,8 @@ server</p></li>
 <span class="nt">warewulf</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9873</span>
 <span class="w">  </span><span class="nt">secure</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">tls</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">tls port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9874</span>
 <span class="w">  </span><span class="nt">update interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60</span>
 <span class="w">  </span><span class="nt">autobuild overlays</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">host overlay</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -317,6 +319,8 @@ server</p></li>
 <span class="nt">warewulf</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9873</span>
 <span class="w">  </span><span class="nt">secure</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">tls</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">tls port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">9874</span>
 <span class="w">  </span><span class="nt">update interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60</span>
 <span class="w">  </span><span class="nt">autobuild overlays</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">  </span><span class="nt">host overlay</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -406,6 +410,14 @@ secured. <code class="docutils literal notranslate"><span class="pre">wwctl</spa
 folding changes which routes are secured, <code class="docutils literal notranslate"><span class="pre">warewulf:secure</span></code> becomes a list.
 For example, <code class="docutils literal notranslate"><span class="pre">all</span></code> with <code class="docutils literal notranslate"><span class="pre">secure</span> <span class="pre">files:</span> <span class="pre">false</span></code> becomes <code class="docutils literal notranslate"><span class="pre">[runtime,</span>
 <span class="pre">system]</span></code>, which does not include routes added in later releases.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">warewulf:tls</span></code>: Whether <code class="docutils literal notranslate"><span class="pre">warewulfd</span></code> serves HTTPS on <code class="docutils literal notranslate"><span class="pre">tls</span> <span class="pre">port</span></code> and
+<code class="docutils literal notranslate"><span class="pre">wwclient</span></code> fetches the runtime overlay over it, verifying the server’s
+certificate. Defaults to <code class="docutils literal notranslate"><span class="pre">true</span></code> from Warewulf v4.8.0, and to <code class="docutils literal notranslate"><span class="pre">false</span></code>
+before. When TLS is enabled, <code class="docutils literal notranslate"><span class="pre">warewulfd</span></code> creates a key and self-signed
+certificate in <code class="docutils literal notranslate"><span class="pre">/etc/warewulf/tls/</span></code> if none exist. When it is disabled,
+<code class="docutils literal notranslate"><span class="pre">warewulfd</span></code>, <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">configure</span></code>, and <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">check</span></code> warn. See
+<a class="reference internal" href="security.html"><span class="doc">Security</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">warewulf:tls</span> <span class="pre">port</span></code>: The port for HTTPS. Defaults to <code class="docutils literal notranslate"><span class="pre">9874</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">warewulf:update</span> <span class="pre">interval</span></code>: This defines the frequency (in seconds) with
 which the Warewulf client on the compute node fetches overlay updates.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">warewulf:autobuild</span> <span class="pre">overlays</span></code>: Controls whether per-node overlays will
