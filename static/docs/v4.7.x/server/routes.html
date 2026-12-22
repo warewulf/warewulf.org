@@ -288,7 +288,8 @@ when the node identity is not embedded in the URL path. Takes priority over
 ARP lookup; the path always takes priority over the <code class="docutils literal notranslate"><span class="pre">wwid</span></code> query parameter.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">assetkey</span></code>: Hardware asset tag. If the node has an <code class="docutils literal notranslate"><span class="pre">AssetKey</span></code> configured
 in <code class="docutils literal notranslate"><span class="pre">nodes.conf</span></code>, the server requires this parameter to match before serving
-any content. See <a class="reference internal" href="#server-routes-security"><span class="std std-ref">Security</span></a> below.</p></li>
+any content, and before discovering the node. See
+<a class="reference internal" href="#server-routes-security"><span class="std std-ref">Security</span></a> below.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">uuid</span></code>: System UUID of the requesting node. Accepted for logging purposes.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">compress</span></code>: Compression format for the response. The only supported value
 is <code class="docutils literal notranslate"><span class="pre">gz</span></code>. When <code class="docutils literal notranslate"><span class="pre">compress=gz</span></code> is specified, the server serves a pre-built
@@ -523,7 +524,9 @@ server will only respond to provisioning requests that include a matching
 receive <code class="docutils literal notranslate"><span class="pre">401</span> <span class="pre">Unauthorized</span></code>. The asset key is typically a hardware-level
 firmware string (an “asset tag”) that is accessible only with root or physical
 access.</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>wwctl<span class="w"> </span>node<span class="w"> </span><span class="nb">set</span><span class="w"> </span>node01<span class="w"> </span>--assetkey<span class="w"> </span><span class="s2">&quot;SYSTEM-ASSET-TAG&quot;</span>
+<p>A discoverable node that has an asset key is discovered only by a request with
+a matching <code class="docutils literal notranslate"><span class="pre">?assetkey=</span></code>.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp"># </span>wwctl<span class="w"> </span>node<span class="w"> </span><span class="nb">set</span><span class="w"> </span>node01<span class="w"> </span>--asset<span class="w"> </span><span class="s2">&quot;SYSTEM-ASSET-TAG&quot;</span>
 </pre></div>
 </div>
 </section>
