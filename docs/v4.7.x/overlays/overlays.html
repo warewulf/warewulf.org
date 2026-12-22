@@ -456,6 +456,20 @@ allow configuration of some settings without a reboot.</p>
 <p>wwclient contacts the <code class="docutils literal notranslate"><span class="pre">ipaddr</span></code> value from <code class="docutils literal notranslate"><span class="pre">warewulf.conf</span></code> by default. This
 can be overridden by specifying a <code class="docutils literal notranslate"><span class="pre">WW_IPADDR</span></code> environment variable, which can
 be set via an overlay in <code class="docutils literal notranslate"><span class="pre">/etc/default/wwclient</span></code>.</p>
+<p>wwclient applies the runtime overlay to <code class="docutils literal notranslate"><span class="pre">/</span></code> only when it is run as
+<code class="docutils literal notranslate"><span class="pre">/warewulf/wwclient</span></code> (<code class="docutils literal notranslate"><span class="pre">&lt;wwclientdir&gt;/wwclient</span></code>), as the <code class="docutils literal notranslate"><span class="pre">wwclient</span></code> systemd
+service does. Run by any other name, such as <code class="docutils literal notranslate"><span class="pre">./wwclient</span></code> or a <code class="docutils literal notranslate"><span class="pre">wwclient</span></code>
+found on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, it applies the overlay to <code class="docutils literal notranslate"><span class="pre">/warewulf/wwclient-test</span></code>
+instead, for testing.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">/warewulf/wwclient-test</span></code> is not a sandbox. wwclient extracts the runtime
+overlay with the node’s <code class="docutils literal notranslate"><span class="pre">cpio</span></code>, which writes an archive member with an
+absolute path, a <code class="docutils literal notranslate"><span class="pre">..</span></code> component, or a symbolic link in its path outside
+<code class="docutils literal notranslate"><span class="pre">/warewulf/wwclient-test</span></code>.
+Run wwclient, in either mode, only against a Warewulf server you trust, and
+enable <a class="reference internal" href="../server/security.html"><span class="doc">TLS</span></a> so that wwclient verifies the server.</p>
+</div>
 <p>The default wwclient overlay contains a <code class="docutils literal notranslate"><span class="pre">wwclient</span></code> executable compiled for the
 same architecture as the Warewulf server. Architecture-specific wwclient.aarch64
 and wwclient.x86_64 overlays are available as well. This supports using wwclient
@@ -485,6 +499,9 @@ configured network interfaces, typically based on a known MAC address.</p>
 <li><p>systemd.netname</p></li>
 <li><p>udev.netname</p></li>
 </ul>
+<p>Neither overlay names a network device of type <code class="docutils literal notranslate"><span class="pre">bond</span></code>: a bond usually takes
+its MAC address from one of its member interfaces, so a rule for the bond would
+also match that interface.</p>
 <p id="dns">Several of the network configuration overlays support netdev tags to further
 customize the interface:</p>
 <ul class="simple">
@@ -545,6 +562,10 @@ resource. It also creates entries for file systems defined by Ignition.</p>
 <li><p>ssh.authorized_keys</p></li>
 <li><p>ssh.host_keys</p></li>
 </ul>
+<p><strong>ssh.host_keys</strong> provisions only the host keys that exist in
+<code class="docutils literal notranslate"><span class="pre">/etc/warewulf/keys</span></code>. <code class="docutils literal notranslate"><span class="pre">wwctl</span> <span class="pre">configure</span> <span class="pre">ssh</span></code> generates them for the types
+listed under <code class="docutils literal notranslate"><span class="pre">ssh:</span> <span class="pre">key</span> <span class="pre">types</span></code> in <code class="docutils literal notranslate"><span class="pre">warewulf.conf</span></code>. A key type with no key
+file is skipped instead of being written as an empty file.</p>
 </section>
 <section id="syncuser">
 <span id="id2"></span><h2>syncuser<a class="headerlink" href="#syncuser" title="Link to this heading"></a></h2>
