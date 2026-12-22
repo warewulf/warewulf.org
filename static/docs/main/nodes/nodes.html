@@ -407,6 +407,14 @@ valid MAC address (Ethernet, EUI-64, or InfiniBand) is discovered; requests
 with any other hardware address are treated as coming from an unknown node.</p>
 <p>Once a node has been discovered its “discoverable” field is automatically
 cleared.</p>
+<p>Any request that reaches the Warewulf server from an unknown hardware address
+can claim a discoverable node, so mark nodes discoverable only while you are
+adding them. To restrict which machine can claim a discoverable node, set its
+asset key first: a discoverable node with an asset key is discovered only by a
+request with a matching asset tag.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>wwctl<span class="w"> </span>node<span class="w"> </span><span class="nb">set</span><span class="w"> </span>n1<span class="w"> </span>--asset<span class="w"> </span><span class="s2">&quot;SYSTEM-ASSET-TAG&quot;</span><span class="w"> </span>--discoverable<span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
 </section>
 <section id="tags">
 <h2>Tags<a class="headerlink" href="#tags" title="Link to this heading"></a></h2>
