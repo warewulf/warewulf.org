@@ -20,16 +20,16 @@ Options
 
 ::
 
-  -h, --help   help for clean
+  -h, --help[=true|false]   help for clean
 
 Options inherited from parent commands
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
-  -d, --debug                 Run with debugging messages enabled.
-  -v, --verbose               Run with increased verbosity.
-      --warewulfconf string   Set the warewulf configuration file
+  -d, --debug[=true|false]     Run with debugging messages enabled.
+  -v, --verbose[=true|false]   Run with increased verbosity.
+      --warewulfconf string    Set the warewulf configuration file
 
 SEE ALSO
 ~~~~~~~~

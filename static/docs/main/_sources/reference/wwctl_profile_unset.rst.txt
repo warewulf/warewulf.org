@@ -20,69 +20,69 @@ Options
 
 ::
 
-  -c, --cluster            cluster group
-      --comment            arbitrary string comment
-      --diskname string    disk to modify
-      --diskwipe           whether or not the partition tables shall be wiped
-  -f, --force              Force configuration (even on error)
-      --fsformat           format of the file system
-      --fsname string      filesystem to modify
-      --fspath             the mount point of the file system
-      --fswipe             wipe file system at boot
-  -G, --gateway            the node's IPv4 network device gateway
-      --gateway6           the node's IPv6 network device gateway
-  -g, --groups             the groups this node is a member of (comma separated)
-  -h, --help               help for unset
-  -H, --hwaddr             the device's HW address for given network
-      --image              image name
-  -i, --init               the init process to boot the image
-  -I, --ipaddr             IPv4 address in given network
-      --ipaddr6            IPv6 address in given network
-      --ipmiaddr           the IPMI IP address
-      --ipmiescapechar     the IPMI escape character (defaults: '~')
-      --ipmigateway        the IPMI gateway
-      --ipmiinterface      the node's IPMI interface (defaults: 'lan')
-      --ipminetmask        the IPMI netmask
-      --ipmipass           the IPMI password
-      --ipmiport           the IPMI port
-      --ipmitag strings    Unset IPMI tags
-      --ipmitemplate       template used for ipmi command
-      --ipmiuser           the IPMI username
-      --ipmiwrite          writing of IPMI configuration (true/false)
-      --ipxe               the iPXE template name
-  -A, --kernelargs         kernel arguments
-      --kernelversion      kernel version
-      --mtu                the MTU
-  -N, --netdev             the device for given network
-  -M, --netmask            the network's netmask
-      --netname string     network which is modified (default "default")
-      --nettag strings     Unset network tags
-      --onboot             network device (true/false)
-      --partcreate         create the partition if it does not exist
-      --partname string    partition to modify (requires --diskname)
-      --partnumber         the partition number (if not set, next free slot is used)
-      --partsize           the partition size (if not set, maximum possible size is used)
-      --parttype           the partition type GUID
-      --partwipe           if true, Ignition will clobber an existing partition if it does not match the config
-      --prefixlen6         the network's IPv6 prefix length
-  -p, --primarynet         the primary network interface
-  -P, --profile            the node's profile members (comma separated)
-      --root               the rootfs
-  -R, --runtime-overlays   the runtime overlay
-  -O, --system-overlays    the system overlay
-      --tag strings        Unset tags
-      --tpm                (preview) require TPM attestation before serving the runtime overlay
-  -T, --type               device type of given network
-  -y, --yes                Set 'yes' to all questions asked
+  -c, --cluster[=true|false]            cluster group
+      --comment[=true|false]            arbitrary string comment
+      --diskname string                 disk to modify
+      --diskwipe[=true|false]           whether or not the partition tables shall be wiped
+  -f, --force[=true|false]              Force configuration (even on error)
+      --fsformat[=true|false]           format of the file system
+      --fsname string                   filesystem to modify
+      --fspath[=true|false]             the mount point of the file system
+      --fswipe[=true|false]             wipe file system at boot
+  -G, --gateway[=true|false]            the node's IPv4 network device gateway
+      --gateway6[=true|false]           the node's IPv6 network device gateway
+  -g, --groups[=true|false]             the groups this node is a member of (comma separated)
+  -h, --help[=true|false]               help for unset
+  -H, --hwaddr[=true|false]             the device's HW address for given network
+      --image[=true|false]              image name
+  -i, --init[=true|false]               the init process to boot the image
+  -I, --ipaddr[=true|false]             IPv4 address in given network
+      --ipaddr6[=true|false]            IPv6 address in given network
+      --ipmiaddr[=true|false]           the IPMI IP address
+      --ipmiescapechar[=true|false]     the IPMI escape character (defaults: '~')
+      --ipmigateway[=true|false]        the IPMI gateway
+      --ipmiinterface[=true|false]      the node's IPMI interface (defaults: 'lan')
+      --ipminetmask[=true|false]        the IPMI netmask
+      --ipmipass[=true|false]           the IPMI password
+      --ipmiport[=true|false]           the IPMI port
+      --ipmitag strings                 Unset IPMI tags
+      --ipmitemplate[=true|false]       template used for ipmi command
+      --ipmiuser[=true|false]           the IPMI username
+      --ipmiwrite[=true|false]          writing of IPMI configuration (true/false)
+      --ipxe[=true|false]               the iPXE template name
+  -A, --kernelargs[=true|false]         kernel arguments
+      --kernelversion[=true|false]      kernel version
+      --mtu[=true|false]                the MTU
+  -N, --netdev[=true|false]             the device for given network
+  -M, --netmask[=true|false]            the network's netmask
+      --netname string                  network which is modified (default "default")
+      --nettag strings                  Unset network tags
+      --onboot[=true|false]             network device (true/false)
+      --partcreate[=true|false]         create the partition if it does not exist
+      --partname string                 partition to modify (requires --diskname)
+      --partnumber[=true|false]         the partition number (if not set, next free slot is used)
+      --partsize[=true|false]           the partition size (if not set, maximum possible size is used)
+      --parttype[=true|false]           the partition type GUID
+      --partwipe[=true|false]           if true, Ignition will clobber an existing partition if it does not match the config
+      --prefixlen6[=true|false]         the network's IPv6 prefix length
+  -p, --primarynet[=true|false]         the primary network interface
+  -P, --profile[=true|false]            the node's profile members (comma separated)
+      --root[=true|false]               the rootfs
+  -R, --runtime-overlays[=true|false]   the runtime overlay
+  -O, --system-overlays[=true|false]    the system overlay
+      --tag strings                     Unset tags
+      --tpm[=true|false]                (preview) require TPM attestation before serving the runtime overlay
+  -T, --type[=true|false]               device type of given network
+  -y, --yes[=true|false]                Set 'yes' to all questions asked
 
 Options inherited from parent commands
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
-  -d, --debug                 Run with debugging messages enabled.
-  -v, --verbose               Run with increased verbosity.
-      --warewulfconf string   Set the warewulf configuration file
+  -d, --debug[=true|false]     Run with debugging messages enabled.
+  -v, --verbose[=true|false]   Run with increased verbosity.
+      --warewulfconf string    Set the warewulf configuration file
 
 SEE ALSO
 ~~~~~~~~

@@ -35,7 +35,7 @@ Options
   -G, --gateway ip                  the node's IPv4 network device gateway
       --gateway6 ip                 the node's IPv6 network device gateway
   -g, --groups strings              the groups this node is a member of (comma separated)
-  -h, --help                        help for set
+  -h, --help[=true|false]           help for set
   -H, --hwaddr MAC                  the device's HW address for given network
       --image string                image name
   -i, --init string                 the init process to boot the image
@@ -81,16 +81,16 @@ Options
       --tagdel strings              delete tags
       --tpm                         (preview) require TPM attestation before serving the runtime overlay
   -T, --type string                 device type of given network
-  -y, --yes                         Set 'yes' to all questions asked
+  -y, --yes[=true|false]            Set 'yes' to all questions asked
 
 Options inherited from parent commands
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
-  -d, --debug                 Run with debugging messages enabled.
-  -v, --verbose               Run with increased verbosity.
-      --warewulfconf string   Set the warewulf configuration file
+  -d, --debug[=true|false]     Run with debugging messages enabled.
+  -v, --verbose[=true|false]   Run with increased verbosity.
+      --warewulfconf string    Set the warewulf configuration file
 
 SEE ALSO
 ~~~~~~~~

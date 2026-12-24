@@ -27,18 +27,18 @@ Options
 
 ::
 
-      --build   Build OS image after syncuser is completed
-  -h, --help    help for syncuser
-      --write   Synchronize UIDs/GIDs and write files in OS image (default true)
+      --build[=true|false]   Build OS image after syncuser is completed
+  -h, --help[=true|false]    help for syncuser
+      --write[=true|false]   Synchronize UIDs/GIDs and write files in OS image (default true)
 
 Options inherited from parent commands
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
-  -d, --debug                 Run with debugging messages enabled.
-  -v, --verbose               Run with increased verbosity.
-      --warewulfconf string   Set the warewulf configuration file
+  -d, --debug[=true|false]     Run with debugging messages enabled.
+  -v, --verbose[=true|false]   Run with increased verbosity.
+      --warewulfconf string    Set the warewulf configuration file
 
 SEE ALSO
 ~~~~~~~~

@@ -20,17 +20,17 @@ Options
 
 ::
 
-  -h, --help   help for delete
-  -y, --yes    Set 'yes' to all questions asked
+  -h, --help[=true|false]   help for delete
+  -y, --yes[=true|false]    Set 'yes' to all questions asked
 
 Options inherited from parent commands
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
-  -d, --debug                 Run with debugging messages enabled.
-  -v, --verbose               Run with increased verbosity.
-      --warewulfconf string   Set the warewulf configuration file
+  -d, --debug[=true|false]     Run with debugging messages enabled.
+  -v, --verbose[=true|false]   Run with increased verbosity.
+      --warewulfconf string    Set the warewulf configuration file
 
 SEE ALSO
 ~~~~~~~~

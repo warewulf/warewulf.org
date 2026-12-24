@@ -20,22 +20,22 @@ Options
 
 ::
 
-  -h, --help         help for status
-  -l, --last         Sort by the last check-in time
-  -r, --reverse      Reverse the sort order
-  -t, --time int     Filter by last checkin time (seconds)
-  -u, --unknown      Only show nodes of unknown status
-  -U, --update int   Set the update frequency for 'watch' (ms) (default 500)
-  -w, --watch        Watch the status automatically
+  -h, --help[=true|false]      help for status
+  -l, --last[=true|false]      Sort by the last check-in time
+  -r, --reverse[=true|false]   Reverse the sort order
+  -t, --time int               Filter by last checkin time (seconds)
+  -u, --unknown[=true|false]   Only show nodes of unknown status
+  -U, --update int             Set the update frequency for 'watch' (ms) (default 500)
+  -w, --watch[=true|false]     Watch the status automatically
 
 Options inherited from parent commands
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
-  -d, --debug                 Run with debugging messages enabled.
-  -v, --verbose               Run with increased verbosity.
-      --warewulfconf string   Set the warewulf configuration file
+  -d, --debug[=true|false]     Run with debugging messages enabled.
+  -v, --verbose[=true|false]   Run with increased verbosity.
+      --warewulfconf string    Set the warewulf configuration file
 
 SEE ALSO
 ~~~~~~~~

@@ -20,17 +20,17 @@ Options
 
 ::
 
-  -h, --help          help for build
-      --workers int   The number of parallel workers building overlays (<=0 indicates 1 worker per CPU)
+  -h, --help[=true|false]   help for build
+      --workers int         The number of parallel workers building overlays (<=0 indicates 1 worker per CPU)
 
 Options inherited from parent commands
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
-  -d, --debug                 Run with debugging messages enabled.
-  -v, --verbose               Run with increased verbosity.
-      --warewulfconf string   Set the warewulf configuration file
+  -d, --debug[=true|false]     Run with debugging messages enabled.
+  -v, --verbose[=true|false]   Run with increased verbosity.
+      --warewulfconf string    Set the warewulf configuration file
 
 SEE ALSO
 ~~~~~~~~
