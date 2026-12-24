@@ -32,18 +32,18 @@ Options
 
 ::
 
-  -a, --all                Approve the baseline changes of all (or the given) nodes
-  -c, --candidate string   ID of the candidate to approve, from "wwctl node tpm verify"
-  -h, --help               help for approve
+  -a, --all[=true|false]    Approve the baseline changes of all (or the given) nodes
+  -c, --candidate string    ID of the candidate to approve, from "wwctl node tpm verify"
+  -h, --help[=true|false]   help for approve
 
 Options inherited from parent commands
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
-  -d, --debug                 Run with debugging messages enabled.
-  -v, --verbose               Run with increased verbosity.
-      --warewulfconf string   Set the warewulf configuration file
+  -d, --debug[=true|false]     Run with debugging messages enabled.
+  -v, --verbose[=true|false]   Run with increased verbosity.
+      --warewulfconf string    Set the warewulf configuration file
 
 SEE ALSO
 ~~~~~~~~

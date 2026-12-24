@@ -21,21 +21,21 @@ Options
 
 ::
 
-      --add-defaults               Configure a default profile and set default node values
-  -h, --help                       help for nodes
-  -i, --input-path string          Path to a legacy nodes.conf
-  -o, --output-path string         Path to write the upgraded nodes.conf to
-      --replace-overlays           Replace 'wwinit' and 'generic' overlays with their split replacements
-      --with-warewulfconf string   Path to a legacy warewulf.conf
+      --add-defaults[=true|false]       Configure a default profile and set default node values
+  -h, --help[=true|false]               help for nodes
+  -i, --input-path string               Path to a legacy nodes.conf
+  -o, --output-path string              Path to write the upgraded nodes.conf to
+      --replace-overlays[=true|false]   Replace 'wwinit' and 'generic' overlays with their split replacements
+      --with-warewulfconf string        Path to a legacy warewulf.conf
 
 Options inherited from parent commands
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
-  -d, --debug                 Run with debugging messages enabled.
-  -v, --verbose               Run with increased verbosity.
-      --warewulfconf string   Set the warewulf configuration file
+  -d, --debug[=true|false]     Run with debugging messages enabled.
+  -v, --verbose[=true|false]   Run with increased verbosity.
+      --warewulfconf string    Set the warewulf configuration file
 
 SEE ALSO
 ~~~~~~~~

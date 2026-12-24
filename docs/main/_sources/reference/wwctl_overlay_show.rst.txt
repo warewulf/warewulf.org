@@ -20,19 +20,19 @@ Options
 
 ::
 
-  -h, --help            help for show
-  -q, --quiet           do not print information if multiple, backup files are written
-  -r, --render string   node used for the variables in the template
-      --render-host     render the template as for the Warewulf server itself
+  -h, --help[=true|false]          help for show
+  -q, --quiet[=true|false]         do not print information if multiple, backup files are written
+  -r, --render string              node used for the variables in the template
+      --render-host[=true|false]   render the template as for the Warewulf server itself
 
 Options inherited from parent commands
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
-  -d, --debug                 Run with debugging messages enabled.
-  -v, --verbose               Run with increased verbosity.
-      --warewulfconf string   Set the warewulf configuration file
+  -d, --debug[=true|false]     Run with debugging messages enabled.
+  -v, --verbose[=true|false]   Run with increased verbosity.
+      --warewulfconf string    Set the warewulf configuration file
 
 SEE ALSO
 ~~~~~~~~

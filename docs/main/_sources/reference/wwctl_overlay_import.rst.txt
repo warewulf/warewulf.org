@@ -21,20 +21,20 @@ Options
 
 ::
 
-      --archive       Import a compressed overlay artifact as a new overlay
-  -h, --help          help for import
-  -o, --overwrite     Overwrite file if exists
-  -p, --parents       Create any necessary parent directories
-      --workers int   The number of parallel workers building overlays (<=0 indicates 1 worker per CPU)
+      --archive[=true|false]     Import a compressed overlay artifact as a new overlay
+  -h, --help[=true|false]        help for import
+  -o, --overwrite[=true|false]   Overwrite file if exists
+  -p, --parents[=true|false]     Create any necessary parent directories
+      --workers int              The number of parallel workers building overlays (<=0 indicates 1 worker per CPU)
 
 Options inherited from parent commands
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
-  -d, --debug                 Run with debugging messages enabled.
-  -v, --verbose               Run with increased verbosity.
-      --warewulfconf string   Set the warewulf configuration file
+  -d, --debug[=true|false]     Run with debugging messages enabled.
+  -v, --verbose[=true|false]   Run with increased verbosity.
+      --warewulfconf string    Set the warewulf configuration file
 
 SEE ALSO
 ~~~~~~~~

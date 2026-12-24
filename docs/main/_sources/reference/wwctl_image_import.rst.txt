@@ -41,24 +41,24 @@ Options
 
 ::
 
-  -b, --build             Build image after pulling
-  -f, --force             Remove existing image and import new image with that name
-  -h, --help              help for import
-      --nohttps           Ignore wrong TLS certificates, supersedes env WAREWULF_OCI_NOHTTPS
-      --password string   Set password for the access to the registry, supersedes env WAREWULF_OCI_PASSWORD
-      --platform string   Set other hardware platform e.g. amd64 or arm64, supersedes env WAREWULF_OCI_PLATFORM
-      --syncuser          Synchronize UIDs/GIDs from host to image
-  -u, --update            Overwrite files in an existing image with the files of remote image
-      --username string   Set username for the access to the registry, supersedes env WAREWULF_OCI_USERNAME
+  -b, --build[=true|false]      Build image after pulling
+  -f, --force[=true|false]      Remove existing image and import new image with that name
+  -h, --help[=true|false]       help for import
+      --nohttps[=true|false]    Ignore wrong TLS certificates, supersedes env WAREWULF_OCI_NOHTTPS
+      --password string         Set password for the access to the registry, supersedes env WAREWULF_OCI_PASSWORD
+      --platform string         Set other hardware platform e.g. amd64 or arm64, supersedes env WAREWULF_OCI_PLATFORM
+      --syncuser[=true|false]   Synchronize UIDs/GIDs from host to image
+  -u, --update[=true|false]     Overwrite files in an existing image with the files of remote image
+      --username string         Set username for the access to the registry, supersedes env WAREWULF_OCI_USERNAME
 
 Options inherited from parent commands
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
-  -d, --debug                 Run with debugging messages enabled.
-  -v, --verbose               Run with increased verbosity.
-      --warewulfconf string   Set the warewulf configuration file
+  -d, --debug[=true|false]     Run with debugging messages enabled.
+  -v, --verbose[=true|false]   Run with increased verbosity.
+      --warewulfconf string    Set the warewulf configuration file
 
 SEE ALSO
 ~~~~~~~~

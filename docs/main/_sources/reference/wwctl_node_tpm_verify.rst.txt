@@ -29,19 +29,19 @@ Options
 
 ::
 
-      --eventlog       Show the event log
-      --file strings   Verify TPM state files instead of configured nodes (repeatable)
-  -h, --help           help for verify
-      --pcr ints       Show only these PCRs of the event log (comma separated)
+      --eventlog[=true|false]   Show the event log
+      --file strings            Verify TPM state files instead of configured nodes (repeatable)
+  -h, --help[=true|false]       help for verify
+      --pcr ints                Show only these PCRs of the event log (comma separated)
 
 Options inherited from parent commands
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
-  -d, --debug                 Run with debugging messages enabled.
-  -v, --verbose               Run with increased verbosity.
-      --warewulfconf string   Set the warewulf configuration file
+  -d, --debug[=true|false]     Run with debugging messages enabled.
+  -v, --verbose[=true|false]   Run with increased verbosity.
+      --warewulfconf string    Set the warewulf configuration file
 
 SEE ALSO
 ~~~~~~~~

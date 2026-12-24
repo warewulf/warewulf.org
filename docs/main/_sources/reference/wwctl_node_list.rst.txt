@@ -23,22 +23,22 @@ Options
 
 ::
 
-  -a, --all    Show all node configurations
-  -h, --help   help for list
-  -i, --ipmi   Show node IPMI configurations
-  -j, --json   Show json format
-  -l, --long   Show long or wide format
-  -n, --net    Show node network configurations
-  -y, --yaml   Show yaml format
+  -a, --all[=true|false]    Show all node configurations
+  -h, --help[=true|false]   help for list
+  -i, --ipmi[=true|false]   Show node IPMI configurations
+  -j, --json[=true|false]   Show json format
+  -l, --long[=true|false]   Show long or wide format
+  -n, --net[=true|false]    Show node network configurations
+  -y, --yaml[=true|false]   Show yaml format
 
 Options inherited from parent commands
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
-  -d, --debug                 Run with debugging messages enabled.
-  -v, --verbose               Run with increased verbosity.
-      --warewulfconf string   Set the warewulf configuration file
+  -d, --debug[=true|false]     Run with debugging messages enabled.
+  -v, --verbose[=true|false]   Run with increased verbosity.
+      --warewulfconf string    Set the warewulf configuration file
 
 SEE ALSO
 ~~~~~~~~
